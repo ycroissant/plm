@@ -558,8 +558,8 @@ pgmm <- function(formula, data, subset, na.action,
                       as.vector(x[ , 1L] - crossprod(t(x[ , -1L, drop = FALSE]), coefficients)))
   
   ## TODO KT
-#  CPresid <- crossprod(unlist(residuals))
-#  sig2 <- as.numeric(CPresid / (pdim$nT$N - NCOL(B1)))
+  CPresid <- crossprod(unlist(residuals))
+  sig2 <- as.numeric(CPresid / (pdim$nT$N - NCOL(B1)))
 #  vcov <- sig2 * B1
 
   # A2 is also needed  for "onestep" model in vcovHC.pgmm, hence calc. here and 
@@ -614,6 +614,7 @@ pgmm <- function(formula, data, subset, na.action,
                  A2            = A2,
                  B1            = B1,
               H = H,
+          sig2 = sig2,
                  call          = cl,
                  args          = args)
   
@@ -912,9 +913,11 @@ mtest.pgmm <- function(object, order = 1L, vcov = NULL, ...) {
   denom <- EVE - 2 * EX %*% B %*% t(XZ) %*% A %*% ZVE + EX %*% vv %*% t(EX)
   stat <- as.numeric(num / sqrt(denom))
   names(stat) <- "normal"
-# browser()
+ browser()
   ## with H
   H <- object$H
+  sig2 <- object$sig2
+  H <- H * sig2
   EX.H  <- Reduce("+", mapply(crossprod, residl, X, SIMPLIFY = FALSE))  # wW # v_-2X*
   EVE.H <- Reduce("+", mapply(function(v, e)    t(e) %*% H %*% e,    V, residl, SIMPLIFY = FALSE)) # d1
   ZVE.H <- Reduce("+", mapply(function(w, v, e) t(w) %*% H %*% e, W, V, residl, SIMPLIFY = FALSE))
