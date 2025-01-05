@@ -912,20 +912,23 @@ mtest.pgmm <- function(object, order = 1L, vcov = NULL, ...) {
   denom <- EVE - 2 * EX %*% B %*% t(XZ) %*% A %*% ZVE + EX %*% vv %*% t(EX)
   stat <- as.numeric(num / sqrt(denom))
   names(stat) <- "normal"
-#browser()
+# browser()
   ## with H
   H <- object$H
+  EX.H  <- Reduce("+", mapply(crossprod, residl, X, SIMPLIFY = FALSE))  # wW # v_-2X*
   EVE.H <- Reduce("+", mapply(function(v, e)    t(e) %*% H %*% e,    V, residl, SIMPLIFY = FALSE)) # d1
   ZVE.H <- Reduce("+", mapply(function(w, v, e) t(w) %*% H %*% e, W, V, residl, SIMPLIFY = FALSE))
-  denom.H <- EVE.H - 2 * EX %*% object$B1 %*% t(XZ) %*% A %*% ZVE.H + EX %*% vv %*% t(EX)
+  denom.H <- EVE.H - 2 * EX.H %*% B %*% t(XZ) %*% A %*% ZVE.H + EX.H %*% vv %*% t(EX.H)
   stat.H <- as.numeric(num / sqrt(denom.H))
   
-  
+  # ab.b:
+  # order = 1, vcov = NULL > m1 = -2.826
+  # order = 2, vcov = NULL > m2 = -0.327  > denom = 0.05389
   
   if(!is.null(vcov)) vcov <- paste0(", vcov: ", deparse(substitute(vcov)))
   method <- paste0("Arellano-Bond autocorrelation test of degree ", order, vcov)
-  pval <- 2 * pnorm(abs(stat.H), lower.tail = FALSE)
-  mtest <- list(statistic   = stat.H,
+  pval <- 2 * pnorm(abs(stat), lower.tail = FALSE)
+  mtest <- list(statistic   = stat,
                 p.value     = pval,
                 alternative = "autocorrelation present",
                 method      = method,

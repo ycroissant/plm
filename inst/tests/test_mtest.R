@@ -14,6 +14,12 @@ mtest(ab.a1, 2, vcov = NULL) # -0.54239 (p = 0.5876) xtabond manual, example 1
 mtest(ab.a1, 1, vcov = vcovHC) # -3.600 (p = 0.000) (reference DPD/Ox abest3.out)         / -3.5996  (p = 0.0003) xtabond manual, example 2
 mtest(ab.a1, 2, vcov = vcovHC) # -0.516 (p = 0.606) (reference A/B and DPD/Ox abest3.out) / -0.51603 (p = 0.6058) xtabond manual, example 2
 
+mtest.fct(ab.a1.pdynmc, 1)
+mtest.fct(ab.a1.pdynmc, 2)
+mtest.fct(ab.a1r.pdynmc, 1)
+mtest.fct(ab.a1r.pdynmc, 2)
+
+
 # Windmeijer (2025), table 2, onestep with corrected std. err
 # A/B (1991) model from col. b BUT as one-step model
 ab.b.onestep <- pgmm(log(emp) ~ lag(log(emp), 1:2) + lag(log(wage), 0:1)
@@ -40,6 +46,12 @@ mtest(ab.a2, 2, vcov = NULL) # -0.434 (reference A/B) / DPD/Ox has -0.4158 (p = 
 mtest(ab.a2, 1, vcov = vcovHC) # -2.1255  (p = 0.0335) xtabond manual, example 4
 mtest(ab.a2, 2, vcov = vcovHC) # -0.35166 (p = 0.7251) xtabond manual, example 4
 
+mtest.fct(ab.a2.pdynmc, 1)
+mtest.fct(ab.a2.pdynmc, 2)
+mtest.fct(ab.a2r.pdynmc, 1)
+mtest.fct(ab.a2r.pdynmc, 2)
+
+
 ## Arellano and Bond (1991), table 4 col. b / Windmeijer (2025), table 2
 ab.b <- pgmm(log(emp) ~ lag(log(emp), 1:2) + lag(log(wage), 0:1)
              + log(capital) + lag(log(output), 0:1) | lag(log(emp), 2:99),
@@ -49,3 +61,8 @@ mtest(ab.b, 1, vcov = NULL)   # -2.826 (reference about A/B's m1 in Windmeijer) 
 mtest(ab.b, 2, vcov = NULL)   # -0.327 (reference in A/B and in Windmeijer)     / DPD/Ox has -0.3325 (p = 0.739) in abest1.out, explanation in footnote 7 on p. 32
 mtest(ab.b, 1, vcov = vcovHC) # -1.999 (reference in Windmeijer)
 mtest(ab.b, 2, vcov = vcovHC) # -0.316 (reference in Windmeijer)
+
+mtest.fct(ab.b.pdynmc, 1)
+mtest.fct(ab.b.pdynmc, 2)
+mtest.fct(ab.br.pdynmc, 1)
+mtest.fct(ab.br.pdynmc, 2)
