@@ -28,6 +28,17 @@ residuals_overall_exp.plm <- function(x, ...) { #### experimental, non-exported 
     # make residuals a pseries
     res <- structure(res, index = index(x), class = c("pseries", class(res)))
       
+  } else if (model == "within" && !is.null(x$weights)) {
+    # The stored residuals are scaled by sqrt(weight). Project y - Xb on
+    # the fixed effects in outcome units, including rows with zero weight.
+    res <- residuals(x) / sqrt(x$weights)
+    zero <- x$weights == 0
+    if (any(zero)) {
+      X <- model.matrix(x, model = "pooling")[, names(coef(x)), drop = FALSE]
+      r <- as.numeric(x$model[, 1L]) - as.numeric(X %*% coef(x))
+      raw <- Within_weighted(r, index(x), describe(x, "effect"), x$weights, prediction = TRUE)
+      res[zero] <- raw[zero, 1L]
+    }
   } else { # all plm models except random (and also except ht)
     res <- residuals(x)
   }

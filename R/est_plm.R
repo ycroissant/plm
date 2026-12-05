@@ -448,10 +448,12 @@ plm.fit <- function(data, model, effect, random.method,
                 # the within transformation of a weighted model takes deviations
                 # from weighted means (as lm() with dummies does), not from the
                 # unweighted means used above
+                if (!any(w > 0)) stop("no observations with positive weights")
                 X <- Within_weighted(model.matrix(data, rhs = 1, model = "pooling")[ , colnames(X), drop = FALSE],
                                      index(data), effect, w)
-                y <- as.numeric(Within_weighted(pmodel.response(data, model = "pooling"),
-                                                index(data), effect, w))
+                y <- Within_weighted(pmodel.response(data, model = "pooling"), index(data), effect, w)
+                weighted.fixef.rank <- attr(y, "fixef.rank")
+                y <- as.numeric(y)
             }
             X <- X * sqrt(w)
             y <- y * sqrt(w)
@@ -522,13 +524,16 @@ plm.fit <- function(data, model, effect, random.method,
         
         # in case of a within estimation, correct the degrees of freedom
         if (model == "within"){
-            pdim <- pdim(data)
-            card.fixef <- switch(effect,
-                                 "individual" = pdim$nT$n,
-                                 "time"       = pdim$nT$T,
-                                 "twoways"    = pdim$nT$n + pdim$nT$T - 1
-                                 )
-            df <- df.residual(result) - card.fixef
+            if (is.null(model.weights(data))) {
+                pdim <- pdim(data)
+                card.fixef <- switch(effect,
+                                     "individual" = pdim$nT$n,
+                                     "time"       = pdim$nT$T,
+                                     "twoways"    = pdim$nT$n + pdim$nT$T - 1)
+                df <- df - card.fixef
+            } else {
+                df <- df - sum(w == 0) - weighted.fixef.rank
+            }
             vcov <- result$vcov * df.residual(result) / df
         }
         
@@ -727,8 +732,8 @@ r.squared_no_intercept <- function(object, model = NULL,
 # individual or time, or, for two-way models, from the weighted least-squares
 # fit on both indexes (weighted individual demeaning, then projecting out the
 # demeaned time dummies, as Within_matrix_collapse does without weights).
-# Rows of groups with zero total weight (which do not enter the fit) are set to 0.
-Within_weighted <- function(x, index, effect, w) {
+# Groups with zero weight contribute zero to estimation and have no predicted effect.
+Within_weighted <- function(x, index, effect, w, prediction = FALSE) {
   # (as.matrix() of a pseries gives an individual x time matrix)
   if(!is.matrix(x)) x <- matrix(as.numeric(x), ncol = 1L)
   index <- unclass(index)
@@ -739,17 +744,33 @@ Within_weighted <- function(x, index, effect, w) {
     WDt <- collapse::fwithin(Dt, g = id, w = w, mean = 0)
     W1[!is.finite(W1)] <- 0
     WDt[!is.finite(WDt)] <- 0
-    coefs <- lm.fit(WDt * sqrt(w), W1 * sqrt(w))$coefficients
+    time.fit <- lm.fit(WDt * sqrt(w), W1 * sqrt(w))
+    fixef.rank <- length(unique(id[w > 0])) + time.fit$rank
+    coefs <- time.fit$coefficients
     coefs[is.na(coefs)] <- 0
     res <- W1 - WDt %*% as.matrix(coefs)
+    if (prediction && any(w == 0)) {
+      res[!id %in% id[w > 0], ] <- NA_real_
+      # A zero-weight row can join two otherwise disconnected panels.
+      # Its time-dummy contrast must lie in the row space of the fitted design.
+      if (time.fit$rank < ncol(WDt) - 1L) {
+        z <- which(w == 0)
+        Z <- WDt[z, time.fit$qr$pivot, drop = FALSE]
+        basis <- qr.R(time.fit$qr)[seq_len(time.fit$rank), , drop = FALSE]
+        off <- if (time.fit$rank) qr.resid(qr(t(basis)), t(Z)) else t(Z)
+        res[z[colSums(off^2) > 1e-12], ] <- NA_real_
+      }
+    }
   } else {
     g <- switch(effect,
                 "individual" = index[[1L]],
                 "time"       = index[[2L]],
                 stop("weights not supported for within models with effect = \"", effect, "\""))
+    fixef.rank <- length(unique(g[w > 0]))
     res <- collapse::fwithin(x, g = g, w = w, mean = 0)
   }
-  res[!is.finite(res)] <- 0
+  if (!prediction) res[!is.finite(res)] <- 0
   dimnames(res) <- dimnames(x)
+  attr(res, "fixef.rank") <- fixef.rank
   res
 }

@@ -52,3 +52,34 @@ fe_0 <- plm(inv ~ value + capital, data = Grunfeld0, model = "within", weights =
 fe_d <- plm(inv ~ value + capital, data = Grunfeld[-c(3, 77), ], model = "within", weights = w)
 stopifnot(isTRUE(all.equal(coef(fe_0), coef(fe_d))))
 stopifnot(isTRUE(all.equal(fixef(fe_0), fixef(fe_d), check.attributes = FALSE)))
+
+## Zero-weight rows contribute neither observations nor fixed-effect rank.
+for (effect in c("individual", "time", "twoways")) {
+  d <- head(Grunfeld, 80)
+  d$w <- rep(c(0, 0, 1, 2, 3), length.out = nrow(d))
+  fit <- plm(inv ~ value + capital, d, weights = w, effect = effect)
+  indicators <- switch(effect, individual = "factor(firm)", time = "factor(year)",
+                       twoways = c("factor(firm)", "factor(year)"))
+  ref <- lm(reformulate(c("value", "capital", indicators), "inv"), d, weights = w)
+  keep <- d$w > 0
+  stopifnot(df.residual(fit) == df.residual(ref),
+            isTRUE(all.equal(vcov(fit), vcov(ref)[2:3, 2:3])),
+            isTRUE(all.equal(as.numeric(predict(fit))[keep], as.numeric(fitted(ref))[keep])))
+}
+stopifnot(isTRUE(all.equal(as.numeric(predict(fe_w)), as.numeric(predict(fe_w, newdata = pdata.frame(Grunfeld))))))
+
+## The positive-weight observations form two disconnected panels. Cross-panel
+## fixed effects cannot be estimated from either block.
+d <- expand.grid(year = 1:6, firm = 1:6)
+set.seed(11)
+d$x <- rnorm(nrow(d))
+d$y <- rnorm(nrow(d))
+d$w <- as.numeric((d$firm <= 3) == (d$year <= 3))
+fit <- plm(y ~ x, d, index = c("firm", "year"), weights = w, effect = "twoways")
+ref <- lm(y ~ x + factor(firm) + factor(year), d, weights = w)
+positive <- d$w > 0
+stopifnot(df.residual(fit) == df.residual(ref),
+          isTRUE(all.equal(unname(vcov(fit)[1,1]), unname(vcov(ref)["x","x"]))),
+          isTRUE(all.equal(as.numeric(predict(fit))[positive], fitted(ref)[positive], check.attributes = FALSE)),
+          all(is.na(predict(fit)[!positive])),
+          all(is.na(predict(fit, newdata = pdata.frame(d, index = c("firm", "year")))[!positive])))

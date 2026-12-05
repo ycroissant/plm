@@ -232,7 +232,7 @@ fixef.plm <- function(object, effect = NULL,
         # weighted model: object$residuals are scaled by sqrt(weights); the sum
         # of effects is the weighted least-squares fit of y - Xb on both indexes
         r <- as.numeric(object$model[ , 1L]) - beta.data
-        tw.fixef.lvl <- r - as.numeric(Within_weighted(r, index(object), "twoways", object$weights))
+        tw.fixef.lvl <- r - as.numeric(Within_weighted(r, index(object), "twoways", object$weights, prediction = TRUE))
         if(effect != "twoways")
           stop("fixef(): effect = \"", effect, "\" not yet implemented for weighted two-way models; use effect = \"twoways\"")
       }

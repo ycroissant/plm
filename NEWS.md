@@ -14,6 +14,8 @@ subtitle: plm - Linear Models for Panel Data - A set of estimators and tests for
          `weights`) now take deviations from weighted means, so that
          coefficients and their variance match `lm()` with dummies and the
          same weights (one-way and two-ways, balanced and unbalanced).
+         Zero-weight observations do not contribute degrees of freedom.
+         In-sample predictions use the original outcome scale.
          Previously, unweighted means were subtracted, which gives wrong
          estimates whenever weights vary within individuals (time periods)
          (fixes [#5](https://github.com/ycroissant/plm/issues/5)).
