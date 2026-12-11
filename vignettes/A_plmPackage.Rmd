@@ -121,7 +121,7 @@ three components: $u_{it}=\mu_{i}+\lambda_{t}+\epsilon_{it}$.].
 This is called the unobserved effects model:
 
 \begin{equation}
-  (\#eq:errcomp)
+  \label{eq:errcomp}\tag{1}
  y_{it}=\alpha +  \beta^\top x_{it} + \mu_i + \epsilon_{it}
 \end{equation}
 
@@ -174,7 +174,7 @@ the model
 \end{equation*}
 
 (where $\Delta y_{it}=y_{it}-y_{i,t-1}$, $\Delta
-x_{it}=x_{it}-x_{i,t-1}$ and, from \@ref(eq:errcomp), $\Delta
+x_{it}=x_{it}-x_{i,t-1}$ and, from $\eqref{eq:errcomp}$, $\Delta
 u_{it}=u_{it}-u_{i,t-1}=\Delta \epsilon_{it}$ for $t=2,...,T$) can be
 consistently estimated by pooled OLS. This is called the *first-difference*
 or FD estimator. Its relative efficiency, and so reasons for choosing it
@@ -372,7 +372,7 @@ variance components have been estimated and hence the covariance
 matrix of errors $\hat{V}$, model parameters can be estimated as
 
 \begin{equation}
-  (\#eq:naive)
+  \label{eq:naive}\tag{2}
   \hat{\beta}=(X^\top  \hat{V}^{-1} X)^{-1} (X^\top  \hat{V}^{-1} y)
 \end{equation}
 
@@ -380,7 +380,7 @@ Nevertheless, in practice plain computation of $\hat{\beta}$ has long
 been an intractable problem even for moderate-sized data sets because
 of the need to invert the $N\times N$ $\hat{V}$ matrix. With the
 advances in computer power, this is no more so, and it is possible to
-program the "naive" estimator \@ref(eq:naive) in `R` with standard
+program the "naive" estimator $\eqref{eq:naive}$ in `R` with standard
 matrix algebra operators and have it working seamlessly for the
 standard "guinea pigs", e.g., the Grunfeld data. Estimation with a
 couple of thousands of data points also becomes feasible on a modern
@@ -408,7 +408,7 @@ concerned) to OLS on *partially demeaned* data, where partial
 demeaning is defined as:
 
 \begin{equation}
- (\#eq:ldemmodel)
+ \label{eq:ldemmodel}\tag{3}
  y_{it} - \theta \bar{y}_i = ( X_{it} - \theta \bar{X}_{i} ) \beta + ( u_{it} - \theta \bar{u}_i )
 \end{equation}
 
@@ -440,7 +440,7 @@ subsection [inference in the panel model](#inference).
 
 The covariance matrix of errors in general GLS models is too
 generic to fit the quasi-demeaning framework, so this method calls for
-a full-blown application of GLS as in \@ref(eq:naive). On the
+a full-blown application of GLS as in $\eqref{eq:naive}$. On the
 other hand, this estimator relies heavily on $n$--asymptotics, making it
 theoretically most suitable for situations which forbid it
 computationally: e.g., "short" micropanels with thousands of
@@ -463,7 +463,7 @@ The $\hat{V}$ matrix is constructed as an object of class
 efficiently storing the object in memory and then by ad-hoc versions
 of the `solve` and `crossprod` methods, dramatically reducing
 computing times and memory usage.  The resulting matrix is then used
-"the naive way" as in \@ref(eq:naive) to compute $\hat{\beta}$,
+"the naive way" as in $\eqref{eq:naive}$ to compute $\hat{\beta}$,
 resulting in speed comparable to that of the demeaning solution.
 
 
@@ -1961,7 +1961,7 @@ group of observations, `"white1"` allows for general
 heteroskedasticity but no serial correlation, *i.e.*
 
 \begin{equation}
- (\#eq:omegaW1)
+ \label{eq:omegaW1}\tag{4}
  \Omega_i=
  \left[ \begin{array}{c c c c}
  \sigma_{i1}^2 & \dots & \dots & 0 \\
@@ -1979,7 +1979,7 @@ $\sigma_i^2=\sum_{t=1}^T{\hat{u}_{it}^2}/T$, so that $\Omega_i=I_T \otimes
 a fully general structure w.r.t. heteroskedasticity and serial correlation:
 
 \begin{equation}
- (\#eq:omegaArellano)
+ \label{eq:omegaArellano}\tag{5}
  \Omega_i=
  \left[ \begin{array}{c c c c c}
  \sigma_{i1}^2 & \sigma_{i1,i2}  & \dots & \dots & \sigma_{i1,iT} \\
