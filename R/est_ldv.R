@@ -296,7 +296,7 @@ lnl.tobit <- function(param, y, X, id, lower = 0, upper = +Inf, model = "pooling
             gradi <- cbind(gradi, NA)
             gradi[YLO, K + 2L] <- - mz[YLO] * sqrt(2) * z 
             gradi[YUT, K + 2L] <-    e[YUT] * sqrt(2) * z 
-            gradi[YUP, K + 2L] < - mmz[YUP] * sqrt(2) * z
+            gradi[YUP, K + 2L] <-   mmz[YUP] * sqrt(2) * z
         }
         gradi / sigma
     }

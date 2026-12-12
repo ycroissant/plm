@@ -9,7 +9,8 @@ subtitle: plm - Linear Models for Panel Data - A set of estimators and tests for
 
 # Changes relative to current CRAN version 2.6-7
 
-* (none so far)
+* Fix the random-effects gradient in `pldv()` for upper-censored responses
+  (fixes [#60](https://github.com/ycroissant/plm/issues/60)).
 
 
 # 2.6-7
