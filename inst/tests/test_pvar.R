@@ -52,6 +52,12 @@ Grunfeld_1var1NA_time[c(1,21,41,61,81,101,121,141,161,181), "capital"] <- NA
 print(pvar(Grunfeld_1var1NA_time))
 
 
+# single NAs must not count as 'all NA' or hide variation (Github #87)
+pvar_1NA <- pvar(data.frame(id = c(1,1,1,2,2,2), time = c(1,2,3,1,2,3),
+                            x  = c(1,2,NA,3,4,NA)), index = c("id", "time"))
+stopifnot(pvar_1NA$time.variation[["x"]], pvar_1NA$id.variation[["x"]],
+          !pvar_1NA$time.variation_anyNA[["x"]])
+
 ## data.frame 
 print(pvar(Grunfeld, index=c("firm")))
 
