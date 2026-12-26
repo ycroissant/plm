@@ -107,7 +107,9 @@ phtest.formula <- function(x, data, model = c("within", "random"),
                cl <- cl[c(1L, m)]
                cl[[1L]] <- as.name("plm")
                plm.model.1 <- eval(cl, parent.frame())
-               plm.model.2 <- update(plm.model.1, model = model[2L])
+               # not update(): it would look up 'formula' and 'data' from here
+               cl$model <- model[2L]
+               plm.model.2 <- eval(cl, parent.frame())
                return(phtest(plm.model.1, plm.model.2)) # exit to phtest.panelmodel
            },
            "aux" = {
@@ -563,7 +565,9 @@ pFtest.formula <- function(x, data, ...){
   cl <- cl[c(1L, m)]
   cl[[1L]] <- as.name("plm")
   plm.within <- eval(cl,parent.frame())
-  plm.pooling <- update(plm.within, model = "pooling")
+  # not update(): it would look up 'formula' and 'data' from here
+  cl$model <- "pooling"
+  plm.pooling <- eval(cl, parent.frame())
   pFtest(plm.within, plm.pooling, ...)
 }
 
