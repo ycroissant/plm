@@ -499,6 +499,8 @@ pgmm <- function(formula, data, subset, na.action,
   #####     b) cbind normal instruments, if any
   #################################################################
   
+  ndiff <- nrow(yX1[[1L]])
+
   if (transformation == "ld"){
     for (i in seq_len(N)){
        W1[[i]] <- bdiag( W1[[i]],  W2[[i]])
@@ -584,7 +586,9 @@ pgmm <- function(formula, data, subset, na.action,
                            names(z) <- nz
                            z})
   } else {
-    vcov <- B1
+    s2 <- pgmm_s2(residuals, transformation = transformation,
+                  K = length(coefficients), ndiff = ndiff)
+    vcov <- B1 * length(W) * s2
   }
   
   rownames(vcov) <- colnames(vcov) <- names.coef
@@ -919,7 +923,7 @@ mtest.pgmm <- function(object, order = 1L, vcov = NULL, ...) {
   X <- lapply(object$model, function(x) x[ , -1L, drop = FALSE])
   W <- object$W
   A <- if(model == "onestep") object$A1 else object$A2
-  B <- object$vcov # object$vcov is "B1" for one-step and "B2" for two-steps model
+  B <- if(model == "onestep") object$B1 else object$vcov # "B1" for one-step and "B2" for two-steps model
   EX  <- Reduce("+", mapply(crossprod, residl, X, SIMPLIFY = FALSE))
   XZ  <- Reduce("+", mapply(crossprod, W,      X, SIMPLIFY = FALSE))
   V <- mapply(tcrossprod, resid, SIMPLIFY = FALSE)
@@ -1047,6 +1051,13 @@ sargan.pgmm <- function(object, weights = c("twosteps", "onestep"), ...) {
   p <- ncol(object$W[[1L]])
   A <- if(weights == "onestep") object$A1 else object$A2
   stat <- as.numeric(tcrossprod(z, crossprod(z, A)))
+  if (weights == "onestep") {
+    transformation <- describe(object, "transformation")
+    ndiff <- if (transformation == "ld") (nrow(object$model[[1L]]) - 1L) %/% 2L else nrow(object$model[[1L]])
+    s2 <- pgmm_s2(object$residuals, transformation = transformation,
+                  K = Ktot, ndiff = ndiff)
+    stat <- stat / (length(object$W) * s2)
+  }
   parameter <- p - Ktot
   names(parameter) <- "df"
   names(stat) <- "chisq"
@@ -1060,4 +1071,20 @@ sargan.pgmm <- function(object, weights = c("twosteps", "onestep"), ...) {
                  data.name = data.name(object))
   class(sargan) <- "htest"
   sargan
+}
+
+# Estimate level-error variance sigma^2 from first-differenced residuals
+pgmm_s2 <- function(residuals, transformation, K, ndiff) {
+  res.diff <- if (transformation == "ld") {
+    unlist(lapply(residuals, `[`, seq_len(ndiff)), use.names = FALSE)
+  } else {
+    unlist(residuals, use.names = FALSE)
+  }
+  n.diff <- sum(res.diff != 0)
+  df <- n.diff - K
+  if (df <= 0L) {
+    warning("insufficient residual degrees of freedom in differenced equations; using unadjusted observation count for error variance")
+    df <- n.diff
+  }
+  sum(res.diff^2) / (2 * df)
 }

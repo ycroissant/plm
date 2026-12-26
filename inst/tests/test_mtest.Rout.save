@@ -30,7 +30,7 @@ Type 'q()' to quit R.
 	Arellano-Bond autocorrelation test of degree 1
 
 data:  log(emp) ~ lag(log(emp), 1:2) + lag(log(wage), 0:1) + lag(log(capital),  ...
-normal = -4.1906, p-value = 2.782e-05
+normal = -4.0283, p-value = 5.619e-05
 alternative hypothesis: autocorrelation present
 
 > mtest(ab.a1, 2, vcov = NULL)   # -0.54239 (p = 0.5876) xtabond manual, example 1 | nearly replicates with plm 2.6-4 and dev version
@@ -38,7 +38,7 @@ alternative hypothesis: autocorrelation present
 	Arellano-Bond autocorrelation test of degree 2
 
 data:  log(emp) ~ lag(log(emp), 1:2) + lag(log(wage), 0:1) + lag(log(capital),  ...
-normal = -0.64241, p-value = 0.5206
+normal = -0.62521, p-value = 0.5318
 alternative hypothesis: autocorrelation present
 
 > mtest(ab.a1, 1, vcov = vcovHC) # -3.600 (p = 0.000) (reference DPD/Ox abest3.out)         / -3.5996  (p = 0.0003) xtabond manual, example 2 | plm 2.6-4 errors, dev version exactly replicates
@@ -70,7 +70,7 @@ alternative hypothesis: autocorrelation present
 	Arellano-Bond autocorrelation test of degree 1
 
 data:  log(emp) ~ lag(log(emp), 1:2) + lag(log(wage), 0:1) + log(capital) +  ...
-normal = -3.9009, p-value = 9.583e-05
+normal = -4.0135, p-value = 5.982e-05
 alternative hypothesis: autocorrelation present
 
 > mtest(ab.b.onestep, 2, vcov = NULL)   # -0.3695 (p = 0.712) (reference in DPD/Ox abest1.out) | nearly replicates with plm 2.6-4 and dev version
@@ -78,7 +78,7 @@ alternative hypothesis: autocorrelation present
 	Arellano-Bond autocorrelation test of degree 2
 
 data:  log(emp) ~ lag(log(emp), 1:2) + lag(log(wage), 0:1) + log(capital) +  ...
-normal = -0.46764, p-value = 0.64
+normal = -0.47318, p-value = 0.6361
 alternative hypothesis: autocorrelation present
 
 > mtest(ab.b.onestep, 1, vcov = vcovHC) # -2.493  (reference in Windmeijer) / -2.493  (p = 0.013) DPD/Ox abest1.out | plm 2.6-4 errors, dev version exactly replicates

@@ -42,24 +42,24 @@ Residuals:
 
 Coefficients:
                          Estimate Std. Error z-value  Pr(>|z|)    
-lag(log(emp), 1:2)1      0.686226   0.143272  4.7897 1.671e-06 ***
-lag(log(emp), 1:2)2     -0.085358   0.042839 -1.9925 0.0463110 *  
-lag(log(wage), 0:1)0    -0.607821   0.063404 -9.5864 < 2.2e-16 ***
-lag(log(wage), 0:1)1     0.392623   0.105309  3.7283 0.0001928 ***
-lag(log(capital), 0:2)0  0.356846   0.035700  9.9957 < 2.2e-16 ***
-lag(log(capital), 0:2)1 -0.058001   0.056209 -1.0319 0.3021238    
-lag(log(capital), 0:2)2 -0.019948   0.040131 -0.4971 0.6191424    
-lag(log(output), 0:2)0   0.608506   0.129703  4.6915 2.712e-06 ***
-lag(log(output), 0:2)1  -0.711164   0.177827 -3.9992 6.356e-05 ***
-lag(log(output), 0:2)2   0.105798   0.137720  0.7682 0.4423635    
+lag(log(emp), 1:2)1      0.686226   0.148616  4.6174 3.885e-06 ***
+lag(log(emp), 1:2)2     -0.085358   0.044437 -1.9209 0.0547443 .  
+lag(log(wage), 0:1)0    -0.607821   0.065769 -9.2417 < 2.2e-16 ***
+lag(log(wage), 0:1)1     0.392623   0.109237  3.5942 0.0003254 ***
+lag(log(capital), 0:2)0  0.356846   0.037031  9.6363 < 2.2e-16 ***
+lag(log(capital), 0:2)1 -0.058001   0.058305 -0.9948 0.3198407    
+lag(log(capital), 0:2)2 -0.019948   0.041627 -0.4792 0.6318015    
+lag(log(output), 0:2)0   0.608506   0.134541  4.5228 6.102e-06 ***
+lag(log(output), 0:2)1  -0.711164   0.184460 -3.8554 0.0001155 ***
+lag(log(output), 0:2)2   0.105798   0.142857  0.7406 0.4589451    
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 Sargan test: chisq(25) = 48.74983 (p-value = 0.0030295)
-Autocorrelation test (1): normal = -4.190586 (p-value = 2.7824e-05)
-Autocorrelation test (2): normal = -0.6424125 (p-value = 0.52061)
-Wald test for coefficients: chisq(10) = 547.9814 (p-value = < 2.22e-16)
-Wald test for time dummies: chisq(6) = 10.26874 (p-value = 0.11378)
+Autocorrelation test (1): normal = -4.028256 (p-value = 5.6192e-05)
+Autocorrelation test (2): normal = -0.6252076 (p-value = 0.53183)
+Wald test for coefficients: chisq(10) = 509.2815 (p-value = < 2.22e-16)
+Wald test for time dummies: chisq(6) = 9.543534 (p-value = 0.14524)
 > (s.ab.a1r <- summary(ab.a1, robust = TRUE)) # as tabulated by Arellano/Bond
 Twoways effects One-step model Difference GMM 
 
