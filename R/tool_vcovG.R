@@ -1228,7 +1228,7 @@ vcovHC.pgmm <- function(x, ...) {
       D <- cbind(D, Dk)
     }
     # Windmeijer (2005) small-sample bias correction for twosteps GMM model, 
-    # see Windmeijer (2005), p. 33 formula (3.3); Roodman (2019) form. (18)
+    # see Windmeijer (2005), p. 33 formula (3.3); Roodman (2009) form. (18)
     vcovr2s <- B2 + crossprod(t(D), B2) + t(crossprod(t(D), B2)) + D %*% vcovr1s %*% t(D)
   }
   if(model == "twosteps") vcovr2s else vcovr1s

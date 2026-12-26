@@ -545,7 +545,7 @@ pgmm <- function(formula, data, subset, na.action,
   } else solve(A1)
   A1 <- A1 * length(W)
 
-  # coefficients: Roodman (2019) formula (13, upper part for beta1) with B1 = (X'Z(Z'HZ)^(-1)Z'X)^(-1), A1 = (Z'HZ)^(-1)
+  # coefficients: Roodman (2009) formula (13, upper part for beta1) with B1 = (X'Z(Z'HZ)^(-1)Z'X)^(-1), A1 = (Z'HZ)^(-1)
   t.CP.WX.A1 <- t(crossprod(WX, A1))
   B1 <- solve(crossprod(WX, t.CP.WX.A1))
   Y1 <- crossprod(t.CP.WX.A1, Wy)
@@ -558,7 +558,7 @@ pgmm <- function(formula, data, subset, na.action,
                       as.vector(x[ , 1L] - crossprod(t(x[ , -1L, drop = FALSE]), coefficients)))
   
 
-  # A2 is also needed  for "onestep" model in vcovHC.pgmm, hence calc. here and 
+  # A2 is also needed for "onestep" model in vcovHC.pgmm, hence calc. here and 
   # always include in model object 
   A2 <- mapply(function(w, res) tcrossprod(crossprod(w, tcrossprod(res)), t(w)), W, residuals, SIMPLIFY = FALSE) # == mapply(function(w, res) t(w) %*% tcrossprod(res) %*% w, W, residuals, SIMPLIFY = FALSE)
   A2 <- Reduce("+", A2)
