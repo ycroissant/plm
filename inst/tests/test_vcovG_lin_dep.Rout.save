@@ -1,6 +1,6 @@
 
-R version 4.4.2 (2024-10-31 ucrt) -- "Pile of Leaves"
-Copyright (C) 2024 The R Foundation for Statistical Computing
+R version 4.6.2 (2026-10-29 ucrt) -- "Diversified Portfolio"
+Copyright (C) 2026 The R Foundation for Statistical Computing
 Platform: x86_64-w64-mingw32/x64
 
 R is free software and comes with ABSOLUTELY NO WARRANTY.
@@ -37,8 +37,8 @@ plm(formula = price ~ cpi + fact1 + fact2, data = Cigar.p, model = "within")
 Balanced Panel: n = 46, T = 30, N = 1380
 
 Residuals:
-     Min.   1st Qu.    Median   3rd Qu.      Max. 
--29.59679  -6.48806   0.90744   6.68253  56.79803 
+   Min. 1st Qu.  Median 3rd Qu.    Max. 
+-29.597  -6.488   0.907   6.683  56.798 
 
 Coefficients: (1 dropped because of singularities)
        Estimate Std. Error  t-value Pr(>|t|)    
@@ -61,8 +61,8 @@ plm(formula = price ~ cpi + fact1, data = Cigar.p, model = "within")
 Balanced Panel: n = 46, T = 30, N = 1380
 
 Residuals:
-     Min.   1st Qu.    Median   3rd Qu.      Max. 
--29.59679  -6.48806   0.90744   6.68253  56.79803 
+   Min. 1st Qu.  Median 3rd Qu.    Max. 
+-29.597  -6.488   0.907   6.683  56.798 
 
 Coefficients:
        Estimate Std. Error  t-value Pr(>|t|)    
@@ -464,4 +464,4 @@ attr(,"cluster")
 > 
 > proc.time()
    user  system elapsed 
-   2.37    0.31    2.68 
+   2.70    0.43    3.12 

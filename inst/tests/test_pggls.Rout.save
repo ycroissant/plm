@@ -1,6 +1,6 @@
 
-R version 4.5.1 (2025-06-13 ucrt) -- "Great Square Root"
-Copyright (C) 2025 The R Foundation for Statistical Computing
+R version 4.6.2 (2026-10-29 ucrt) -- "Diversified Portfolio"
+Copyright (C) 2026 The R Foundation for Statistical Computing
 Platform: x86_64-w64-mingw32/x64
 
 R is free software and comes with ABSOLUTELY NO WARRANTY.
@@ -35,8 +35,8 @@ pggls(formula = log(gsp) ~ log(pcap) + log(pc) + log(emp) + unemp,
 Balanced Panel: n = 48, T = 17, N = 816
 
 Residuals:
-        Min.      1st Qu.       Median      3rd Qu.         Max. 
--0.117504866 -0.023705713 -0.004716909  0.017288320  0.177767615 
+     Min.   1st Qu.    Median   3rd Qu.      Max. 
+-0.117505 -0.023706 -0.004717  0.017288  0.177768 
 
 Coefficients:
              Estimate  Std. Error z-value  Pr(>|z|)    
@@ -62,8 +62,8 @@ pggls(formula = log(gsp) ~ log(pcap) + log(pc) + log(emp) + unemp,
 Balanced Panel: n = 48, T = 17, N = 816
 
 Residuals:
-        Min.      1st Qu.       Median      3rd Qu.         Max. 
--0.117504866 -0.023705713 -0.004716909  0.017288320  0.177767615 
+     Min.   1st Qu.    Median   3rd Qu.      Max. 
+-0.117505 -0.023706 -0.004717  0.017288  0.177768 
 
 Coefficients:
              Estimate  Std. Error z-value  Pr(>|z|)    
@@ -145,8 +145,8 @@ pggls(formula = log(gsp) ~ log(pcap) + log(pc) + log(emp) + unemp,
 Balanced Panel: n = 48, T = 17, N = 816
 
 Residuals:
-        Min.      1st Qu.       Median      3rd Qu.         Max. 
--0.223571390 -0.058341036 -0.001293562  0.048932542  0.358330871 
+     Min.   1st Qu.    Median   3rd Qu.      Max. 
+-0.223571 -0.058341 -0.001294  0.048933  0.358331 
 
 Coefficients:
             Estimate Std. Error z-value  Pr(>|z|)    
@@ -205,8 +205,8 @@ pggls(formula = log(gsp) ~ log(pcap) + log(pc) + log(emp) + unemp,
 Unbalanced Panel: n = 48, T = 8-17, N = 802
 
 Residuals:
-        Min.      1st Qu.       Median      3rd Qu.         Max. 
--0.125493707 -0.024218897 -0.002547206  0.018701060  0.181634830 
+     Min.   1st Qu.    Median   3rd Qu.      Max. 
+-0.125494 -0.024219 -0.002547  0.018701  0.181635 
 
 Coefficients:
              Estimate  Std. Error z-value  Pr(>|z|)    
@@ -232,8 +232,8 @@ pggls(formula = log(gsp) ~ log(pcap) + log(pc) + log(emp) + unemp,
 Unbalanced Panel: n = 48, T = 8-17, N = 802
 
 Residuals:
-        Min.      1st Qu.       Median      3rd Qu.         Max. 
--0.125493707 -0.024218897 -0.002547206  0.018701060  0.181634830 
+     Min.   1st Qu.    Median   3rd Qu.      Max. 
+-0.125494 -0.024219 -0.002547  0.018701  0.181635 
 
 Coefficients:
              Estimate  Std. Error z-value  Pr(>|z|)    
@@ -315,8 +315,8 @@ pggls(formula = log(gsp) ~ log(pcap) + log(pc) + log(emp) + unemp,
 Unbalanced Panel: n = 48, T = 8-17, N = 802
 
 Residuals:
-       Min.     1st Qu.      Median     3rd Qu.        Max. 
--0.21899346 -0.05899366 -0.00282161  0.04837777  0.35969685 
+     Min.   1st Qu.    Median   3rd Qu.      Max. 
+-0.218993 -0.058994 -0.002822  0.048378  0.359697 
 
 Coefficients:
              Estimate  Std. Error z-value  Pr(>|z|)    
@@ -386,4 +386,4 @@ Multiple R-squared: 0.99245
 > 
 > proc.time()
    user  system elapsed 
-   1.64    0.29    1.87 
+   1.56    0.18    1.71 

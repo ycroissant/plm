@@ -1,6 +1,6 @@
 
-R version 4.5.1 (2025-06-13 ucrt) -- "Great Square Root"
-Copyright (C) 2025 The R Foundation for Statistical Computing
+R version 4.6.2 (2026-10-29 ucrt) -- "Diversified Portfolio"
+Copyright (C) 2026 The R Foundation for Statistical Computing
 Platform: x86_64-w64-mingw32/x64
 
 R is free software and comes with ABSOLUTELY NO WARRANTY.
@@ -503,8 +503,8 @@ pvcm(formula = log(gsp) ~ log(pcap) + log(pc) + log(emp) + unemp,
 Balanced Panel: n = 48, T = 17, N = 816
 
 Residuals:
-         Min.       1st Qu.        Median       3rd Qu.          Max. 
--0.0828078889 -0.0118150348  0.0004246566  0.0126479124  0.1189647497 
+      Min.    1st Qu.     Median    3rd Qu.       Max. 
+-0.0828079 -0.0118150  0.0004247  0.0126479  0.1189647 
 
 Coefficients:
   (Intercept)       log(pcap)          log(pc)            log(emp)       
@@ -970,8 +970,8 @@ pvcm(formula = log(gsp) ~ 1, data = Produc, model = "within")
 Balanced Panel: n = 48, T = 17, N = 816
 
 Residuals:
-        Min.      1st Qu.       Median      3rd Qu.         Max. 
--0.446136619 -0.106991792  0.007483416  0.101613714  0.534427803 
+     Min.   1st Qu.    Median   3rd Qu.      Max. 
+-0.446137 -0.106992  0.007483  0.101614  0.534428 
 
 Coefficients:
   (Intercept)    
@@ -1398,4 +1398,4 @@ Test for parameter homogeneity: Chisq = 696.429 on 147 DF, p-value: < 2.22e-16
 > 
 > proc.time()
    user  system elapsed 
-   2.21    0.26    2.46 
+   2.20    0.25    2.37 

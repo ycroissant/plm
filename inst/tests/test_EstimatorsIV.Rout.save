@@ -1,6 +1,6 @@
 
-R version 4.5.1 (2025-06-13 ucrt) -- "Great Square Root"
-Copyright (C) 2025 The R Foundation for Statistical Computing
+R version 4.6.2 (2026-10-29 ucrt) -- "Diversified Portfolio"
+Copyright (C) 2026 The R Foundation for Statistical Computing
 Platform: x86_64-w64-mingw32/x64
 
 R is free software and comes with ABSOLUTELY NO WARRANTY.
@@ -43,8 +43,8 @@ Balanced Panel: n = 90, T = 7, N = 630
 Observations used in estimation: 90
 
 Residuals:
-     Min.   1st Qu.    Median   3rd Qu.      Max. 
--0.510397 -0.098495 -0.021638  0.131446  0.598675 
+   Min. 1st Qu.  Median 3rd Qu.    Max. 
+-0.5104 -0.0985 -0.0216  0.1314  0.5987 
 
 Coefficients:
                Estimate Std. Error t-value  Pr(>|t|)    
@@ -89,8 +89,8 @@ plm(formula = form, data = Crime, effect = "twoways", model = "within")
 Balanced Panel: n = 90, T = 7, N = 630
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--0.5581590 -0.0650155 -0.0018256  0.0698165  0.5247036 
+    Min.  1st Qu.   Median  3rd Qu.     Max. 
+-0.55816 -0.06502 -0.00183  0.06982  0.52470 
 
 Coefficients:
                Estimate Std. Error  t-value  Pr(>|t|)    
@@ -135,8 +135,8 @@ plm(formula = form_iv, data = Crime, effect = "twoways", model = "within",
 Balanced Panel: n = 90, T = 7, N = 630
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--0.7207996 -0.0682050 -0.0041004  0.0759313  0.5661408 
+   Min. 1st Qu.  Median 3rd Qu.    Max. 
+-0.7208 -0.0682 -0.0041  0.0759  0.5661 
 
 Coefficients:
                Estimate Std. Error z-value Pr(>|z|)
@@ -173,8 +173,8 @@ plm(formula = form_iv2, data = Crime, effect = "twoways", model = "within",
 Balanced Panel: n = 90, T = 7, N = 630
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--0.7209110 -0.0682207 -0.0041115  0.0759381  0.5661659 
+    Min.  1st Qu.   Median  3rd Qu.     Max. 
+-0.72091 -0.06822 -0.00411  0.07594  0.56617 
 
 Coefficients:
            Estimate Std. Error z-value Pr(>|z|)
@@ -222,8 +222,8 @@ Balanced Panel: n = 90, T = 7, N = 630
 Observations used in estimation: 90
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--0.5499406 -0.1041014  0.0029817  0.0986084  0.6020580 
+    Min.  1st Qu.   Median  3rd Qu.     Max. 
+-0.54994 -0.10410  0.00298  0.09861  0.60206 
 
 Coefficients:
                Estimate Std. Error z-value  Pr(>|z|)    
@@ -271,8 +271,8 @@ Balanced Panel: n = 90, T = 7, N = 630
 Observations used in estimation: 540
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--1.0255104 -0.0799101  0.0053594  0.0800347  0.9355716 
+    Min.  1st Qu.   Median  3rd Qu.     Max. 
+-1.02551 -0.07991  0.00536  0.08003  0.93557 
 
 Coefficients:
                Estimate Std. Error z-value Pr(>|z|)
@@ -324,8 +324,8 @@ individual    0.04604 0.21456 0.674
 theta: 0.7458
 
 Residuals:
-     Min.   1st Qu.    Median   3rd Qu.      Max. 
--4.997164 -0.465637  0.027153  0.512779  3.917220 
+   Min. 1st Qu.  Median 3rd Qu.    Max. 
+-4.9972 -0.4656  0.0272  0.5128  3.9172 
 
 Coefficients:
                  Estimate Std. Error z-value  Pr(>|z|)    
@@ -382,8 +382,8 @@ individual    0.04604 0.21456 0.674
 theta: 0.7457
 
 Residuals:
-     Min.   1st Qu.    Median   3rd Qu.      Max. 
--4.996927 -0.465655  0.027205  0.512780  3.917085 
+   Min. 1st Qu.  Median 3rd Qu.    Max. 
+-4.9969 -0.4657  0.0272  0.5128  3.9171 
 
 Coefficients:
                  Estimate Std. Error z-value  Pr(>|z|)    
@@ -444,8 +444,8 @@ individual    0.04604 0.21456 0.674
 theta: 0.7458
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--0.7485123 -0.0710015  0.0040742  0.0784401  0.4756493 
+    Min.  1st Qu.   Median  3rd Qu.     Max. 
+-0.74851 -0.07100  0.00407  0.07844  0.47565 
 
 Coefficients:
                  Estimate Std. Error z-value  Pr(>|z|)    
@@ -502,8 +502,8 @@ individual    0.04604 0.21456 0.674
 theta: 0.7457
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--0.7485357 -0.0709883  0.0040648  0.0784455  0.4756273 
+    Min.  1st Qu.   Median  3rd Qu.     Max. 
+-0.74854 -0.07099  0.00406  0.07845  0.47563 
 
 Coefficients:
                  Estimate Std. Error z-value  Pr(>|z|)    
@@ -584,8 +584,8 @@ individual    0.06899 0.26266 0.749
 theta: 0.7863
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--2.0612918 -0.1146344  0.0073351  0.1227697  2.0972144 
+    Min.  1st Qu.   Median  3rd Qu.     Max. 
+-2.06129 -0.11463  0.00734  0.12277  2.09721 
 
 Coefficients:
                Estimate  Std. Error  z-value  Pr(>|z|)    
@@ -621,8 +621,8 @@ plm(formula = form_wage, data = pWages, model = "within")
 Balanced Panel: n = 595, T = 7, N = 4165
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--1.8122282 -0.0519417  0.0038855  0.0614706  1.9434306 
+    Min.  1st Qu.   Median  3rd Qu.     Max. 
+-1.81223 -0.05194  0.00389  0.06147  1.94343 
 
 Coefficients:
               Estimate  Std. Error t-value  Pr(>|t|)    
@@ -666,8 +666,8 @@ individual    0.88699 0.94180 0.975
 theta: 0.9392
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--12.643736  -0.466002   0.043285   0.524739  13.340263 
+    Min.  1st Qu.   Median  3rd Qu.     Max. 
+-12.6437  -0.4660   0.0433   0.5247  13.3403 
 
 Coefficients:
                Estimate  Std. Error z-value  Pr(>|z|)    
@@ -715,8 +715,8 @@ individual    0.88699 0.94180 0.975
 theta: 0.9392
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--12.643192  -0.464811   0.043216   0.523598  13.338789 
+    Min.  1st Qu.   Median  3rd Qu.     Max. 
+-12.6432  -0.4648   0.0432   0.5236  13.3388 
 
 Coefficients:
                Estimate  Std. Error z-value  Pr(>|z|)    
@@ -764,8 +764,8 @@ individual    0.88699 0.94180 0.975
 theta: 0.9392
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--12.790365  -0.448022   0.042648   0.506978  13.292638 
+    Min.  1st Qu.   Median  3rd Qu.     Max. 
+-12.7904  -0.4480   0.0426   0.5070  13.2926 
 
 Coefficients:
                Estimate  Std. Error z-value  Pr(>|z|)    
@@ -843,8 +843,8 @@ individual    0.09928 0.31509 0.811
 theta: 0.8205
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--1.9670577 -0.1180355  0.0091769  0.1192050  2.0936461 
+    Min.  1st Qu.   Median  3rd Qu.     Max. 
+-1.96706 -0.11804  0.00918  0.11921  2.09365 
 
 Coefficients:
                Estimate  Std. Error  z-value  Pr(>|z|)    
@@ -885,8 +885,8 @@ individual    0.09928 0.31509 0.811
 theta: 0.8205
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--12.909745  -0.785178   0.047664   0.784261  13.789006 
+    Min.  1st Qu.   Median  3rd Qu.     Max. 
+-12.9097  -0.7852   0.0477   0.7843  13.7890 
 
 Coefficients:
                Estimate  Std. Error  z-value  Pr(>|z|)    
@@ -927,8 +927,8 @@ individual    0.09928 0.31509 0.811
 theta: 0.8205
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--12.910190  -0.782406   0.048668   0.783272  13.787161 
+    Min.  1st Qu.   Median  3rd Qu.     Max. 
+-12.9102  -0.7824   0.0487   0.7833  13.7872 
 
 Coefficients:
                Estimate  Std. Error  z-value  Pr(>|z|)    
@@ -969,8 +969,8 @@ individual    0.09928 0.31509 0.811
 theta: 0.8205
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--12.910637  -0.781238   0.049022   0.783769  13.787656 
+   Min. 1st Qu.  Median 3rd Qu.    Max. 
+-12.911  -0.781   0.049   0.784  13.788 
 
 Coefficients:
                Estimate  Std. Error  z-value  Pr(>|z|)    
@@ -1204,8 +1204,8 @@ time          0.0000  0.0000     0
 theta: 0
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--1.9957868 -0.2573738 -0.0061258  0.2677200  2.1611993 
+    Min.  1st Qu.   Median  3rd Qu.     Max. 
+-1.99579 -0.25737 -0.00613  0.26772  2.16120 
 
 Coefficients:
                Estimate  Std. Error z-value  Pr(>|z|)    
@@ -1246,8 +1246,8 @@ time          0.0000  0.0000     0
 theta: 0
 
 Residuals:
-     Min.   1st Qu.    Median   3rd Qu.      Max. 
--5.598694 -0.721869 -0.017043  0.751016  6.062259 
+   Min. 1st Qu.  Median 3rd Qu.    Max. 
+ -5.599  -0.722  -0.017   0.751   6.062 
 
 Coefficients:
                Estimate  Std. Error  z-value  Pr(>|z|)    
@@ -1288,8 +1288,8 @@ time          0.0000  0.0000     0
 theta: 0
 
 Residuals:
-     Min.   1st Qu.    Median   3rd Qu.      Max. 
--5.598694 -0.721869 -0.017043  0.751016  6.062259 
+   Min. 1st Qu.  Median 3rd Qu.    Max. 
+ -5.599  -0.722  -0.017   0.751   6.062 
 
 Coefficients:
                Estimate  Std. Error  z-value  Pr(>|z|)    
@@ -1330,8 +1330,8 @@ time          0.0000  0.0000     0
 theta: 0
 
 Residuals:
-     Min.   1st Qu.    Median   3rd Qu.      Max. 
--5.598694 -0.721869 -0.017043  0.751016  6.062259 
+   Min. 1st Qu.  Median 3rd Qu.    Max. 
+ -5.599  -0.722  -0.017   0.751   6.062 
 
 Coefficients:
                Estimate  Std. Error  z-value  Pr(>|z|)    
@@ -1378,8 +1378,8 @@ theta:
       0       0       0       0       0       0 
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--1.9960628 -0.2575742 -0.0060508  0.2675715  2.1579866 
+    Min.  1st Qu.   Median  3rd Qu.     Max. 
+-1.99606 -0.25757 -0.00605  0.26757  2.15799 
 
 Coefficients:
                Estimate  Std. Error  z-value Pr(>|z|)    
@@ -1422,8 +1422,8 @@ theta:
       0       0       0       0       0       0 
 
 Residuals:
-     Min.   1st Qu.    Median   3rd Qu.      Max. 
--5.608286 -0.723549 -0.016968  0.751478  6.062804 
+   Min. 1st Qu.  Median 3rd Qu.    Max. 
+ -5.608  -0.724  -0.017   0.751   6.063 
 
 Coefficients:
                Estimate  Std. Error  z-value  Pr(>|z|)    
@@ -1466,8 +1466,8 @@ theta:
       0       0       0       0       0       0 
 
 Residuals:
-     Min.   1st Qu.    Median   3rd Qu.      Max. 
--5.608287 -0.723547 -0.016967  0.751478  6.062799 
+   Min. 1st Qu.  Median 3rd Qu.    Max. 
+ -5.608  -0.724  -0.017   0.751   6.063 
 
 Coefficients:
                Estimate  Std. Error  z-value  Pr(>|z|)    
@@ -1510,8 +1510,8 @@ theta:
       0       0       0       0       0       0 
 
 Residuals:
-     Min.   1st Qu.    Median   3rd Qu.      Max. 
--5.608281 -0.723591 -0.017027  0.751556  6.062880 
+   Min. 1st Qu.  Median 3rd Qu.    Max. 
+ -5.608  -0.724  -0.017   0.752   6.063 
 
 Coefficients:
                Estimate  Std. Error  z-value  Pr(>|z|)    
@@ -1562,4 +1562,4 @@ Chisq: 1474.18 on 5 DF, p-value: < 2.22e-16
 > 
 > proc.time()
    user  system elapsed 
-   6.92    0.39    7.46 
+   7.20    0.54    7.75 

@@ -1,6 +1,6 @@
 
-R version 4.5.1 (2025-06-13 ucrt) -- "Great Square Root"
-Copyright (C) 2025 The R Foundation for Statistical Computing
+R version 4.6.2 (2026-10-29 ucrt) -- "Diversified Portfolio"
+Copyright (C) 2026 The R Foundation for Statistical Computing
 Platform: x86_64-w64-mingw32/x64
 
 R is free software and comes with ABSOLUTELY NO WARRANTY.
@@ -39,8 +39,8 @@ pcce(formula = form, data = pProduc, model = "mg")
 Balanced Panel: n = 48, T = 17, N = 816
 
 Residuals:
-         Min.       1st Qu.        Median       3rd Qu.          Max. 
--0.0806338298 -0.0037117388  0.0003146508  0.0040206746  0.0438957373 
+      Min.    1st Qu.     Median    3rd Qu.       Max. 
+-0.0806338 -0.0037117  0.0003147  0.0040207  0.0438957 
 
 Coefficients:
             Estimate Std. Error z-value  Pr(>|z|)    
@@ -62,8 +62,8 @@ pmg(formula = form, data = pProduc, model = "cmg")
 Balanced Panel: n = 48, T = 17, N = 816
 
 Residuals:
-         Min.       1st Qu.        Median       3rd Qu.          Max. 
--0.0806338274 -0.0037117404  0.0003146628  0.0040206767  0.0438957373 
+      Min.    1st Qu.     Median    3rd Qu.       Max. 
+-0.0806338 -0.0037117  0.0003147  0.0040207  0.0438957 
 
 Coefficients:
                 Estimate Std. Error z-value  Pr(>|z|)    
@@ -95,8 +95,8 @@ pcce(formula = form, data = pProduc, model = "p")
 Balanced Panel: n = 48, T = 17, N = 816
 
 Residuals:
-         Min.       1st Qu.        Median       3rd Qu.          Max. 
--0.0918842484 -0.0060964487  0.0005035277  0.0059795726  0.0682325138 
+      Min.    1st Qu.     Median    3rd Qu.       Max. 
+-0.0918842 -0.0060964  0.0005035  0.0059796  0.0682325 
 
 Coefficients:
             Estimate Std. Error z-value  Pr(>|z|)    
@@ -1764,8 +1764,8 @@ pcce(formula = form, data = pProduc_unbal, model = "mg")
 Unbalanced Panel: n = 48, T = 15-17, N = 810
 
 Residuals:
-         Min.       1st Qu.        Median       3rd Qu.          Max. 
--8.895688e-02 -4.864626e-03  8.073771e-05  4.757606e-03  7.205819e-02 
+      Min.    1st Qu.     Median    3rd Qu.       Max. 
+-8.896e-02 -4.865e-03  8.074e-05  4.758e-03  7.206e-02 
 
 Coefficients:
             Estimate Std. Error z-value  Pr(>|z|)    
@@ -1787,8 +1787,8 @@ pcce(formula = form, data = pProduc_unbal, model = "p")
 Unbalanced Panel: n = 48, T = 15-17, N = 810
 
 Residuals:
-        Min.      1st Qu.       Median      3rd Qu.         Max. 
--0.100191796 -0.007562543  0.000123399  0.007413402  0.064045962 
+      Min.    1st Qu.     Median    3rd Qu.       Max. 
+-0.1001918 -0.0075625  0.0001234  0.0074134  0.0640460 
 
 Coefficients:
             Estimate Std. Error z-value Pr(>|z|)    
@@ -8544,8 +8544,8 @@ pcce(formula = form, data = pProduc, model = "mg", trend = TRUE)
 Balanced Panel: n = 48, T = 17, N = 816
 
 Residuals:
-         Min.       1st Qu.        Median       3rd Qu.          Max. 
--0.0344687085 -0.0031627228  0.0002987936  0.0032868592  0.0376921539 
+      Min.    1st Qu.     Median    3rd Qu.       Max. 
+-0.0344687 -0.0031627  0.0002988  0.0032869  0.0376922 
 
 Coefficients:
             Estimate Std. Error z-value  Pr(>|z|)    
@@ -8567,8 +8567,8 @@ pcce(formula = form, data = pProduc, model = "p", trend = TRUE)
 Balanced Panel: n = 48, T = 17, N = 816
 
 Residuals:
-         Min.       1st Qu.        Median       3rd Qu.          Max. 
--0.0542107894 -0.0052844166  0.0003205277  0.0055346226  0.0834510834 
+      Min.    1st Qu.     Median    3rd Qu.       Max. 
+-0.0542108 -0.0052844  0.0003205  0.0055346  0.0834511 
 
 Coefficients:
             Estimate Std. Error z-value  Pr(>|z|)    
@@ -8591,8 +8591,8 @@ pcce(formula = form, data = pProduc_unbal, model = "mg", trend = TRUE)
 Unbalanced Panel: n = 48, T = 15-17, N = 810
 
 Residuals:
-         Min.       1st Qu.        Median       3rd Qu.          Max. 
--3.468290e-02 -4.287475e-03  3.962222e-05  4.279188e-03  4.482101e-02 
+      Min.    1st Qu.     Median    3rd Qu.       Max. 
+-3.468e-02 -4.287e-03  3.962e-05  4.279e-03  4.482e-02 
 
 Coefficients:
             Estimate Std. Error z-value Pr(>|z|)    
@@ -8614,8 +8614,8 @@ pcce(formula = form, data = pProduc_unbal, model = "p", trend = TRUE)
 Unbalanced Panel: n = 48, T = 15-17, N = 810
 
 Residuals:
-         Min.       1st Qu.        Median       3rd Qu.          Max. 
--0.0534999054 -0.0062142735  0.0004798962  0.0066246543  0.0675394680 
+      Min.    1st Qu.     Median    3rd Qu.       Max. 
+-0.0534999 -0.0062143  0.0004799  0.0066247  0.0675395 
 
 Coefficients:
             Estimate Std. Error z-value Pr(>|z|)    
@@ -16808,8 +16808,8 @@ pmg(formula = form, data = pProduc, model = "cmg")
 Balanced Panel: n = 48, T = 17, N = 816
 
 Residuals:
-         Min.       1st Qu.        Median       3rd Qu.          Max. 
--0.0806338274 -0.0037117404  0.0003146628  0.0040206767  0.0438957373 
+      Min.    1st Qu.     Median    3rd Qu.       Max. 
+-0.0806338 -0.0037117  0.0003147  0.0040207  0.0438957 
 
 Coefficients:
                 Estimate Std. Error z-value  Pr(>|z|)    
@@ -16837,8 +16837,8 @@ pmg(formula = form, data = pProduc, model = "mg")
 Balanced Panel: n = 48, T = 17, N = 816
 
 Residuals:
-         Min.       1st Qu.        Median       3rd Qu.          Max. 
--0.0828078889 -0.0118150348  0.0004246566  0.0126479124  0.1189647497 
+      Min.    1st Qu.     Median    3rd Qu.       Max. 
+-0.0828079 -0.0118150  0.0004247  0.0126479  0.1189647 
 
 Coefficients:
               Estimate Std. Error z-value  Pr(>|z|)    
@@ -16861,8 +16861,8 @@ pmg(formula = form, data = pProduc, model = "dmg")
 Balanced Panel: n = 48, T = 17, N = 816
 
 Residuals:
-         Min.       1st Qu.        Median       3rd Qu.          Max. 
--0.0834415058 -0.0076164165 -0.0001225963  0.0078108813  0.1177008894 
+      Min.    1st Qu.     Median    3rd Qu.       Max. 
+-0.0834415 -0.0076164 -0.0001226  0.0078109  0.1177009 
 
 Coefficients:
               Estimate Std. Error z-value  Pr(>|z|)    
@@ -16885,8 +16885,8 @@ pmg(formula = form, data = pProduc, model = "cmg", trend = TRUE)
 Balanced Panel: n = 48, T = 17, N = 816
 
 Residuals:
-         Min.       1st Qu.        Median       3rd Qu.          Max. 
--0.0344687086 -0.0031627228  0.0002987933  0.0032868591  0.0376921540 
+      Min.    1st Qu.     Median    3rd Qu.       Max. 
+-0.0344687 -0.0031627  0.0002988  0.0032869  0.0376922 
 
 Coefficients:
                 Estimate Std. Error z-value  Pr(>|z|)    
@@ -16915,8 +16915,8 @@ pmg(formula = form, data = pProduc, model = "mg", trend = TRUE)
 Balanced Panel: n = 48, T = 17, N = 816
 
 Residuals:
-         Min.       1st Qu.        Median       3rd Qu.          Max. 
--7.609341e-02 -8.279992e-03 -6.593009e-05  8.589863e-03  1.237588e-01 
+      Min.    1st Qu.     Median    3rd Qu.       Max. 
+-7.609e-02 -8.280e-03 -6.593e-05  8.590e-03  1.238e-01 
 
 Coefficients:
               Estimate Std. Error z-value  Pr(>|z|)    
@@ -16940,8 +16940,8 @@ pmg(formula = form, data = pProduc, model = "dmg", trend = TRUE)
 Balanced Panel: n = 48, T = 17, N = 816
 
 Residuals:
-         Min.       1st Qu.        Median       3rd Qu.          Max. 
--0.0850324288 -0.0058606596 -0.0002823731  0.0065328252  0.0613773162 
+      Min.    1st Qu.     Median    3rd Qu.       Max. 
+-0.0850324 -0.0058607 -0.0002824  0.0065328  0.0613773 
 
 Coefficients:
               Estimate Std. Error z-value Pr(>|z|)    
@@ -16966,8 +16966,8 @@ pmg(formula = form, data = pProduc_unbal, model = "cmg")
 Unbalanced Panel: n = 48, T = 15-17, N = 810
 
 Residuals:
-         Min.       1st Qu.        Median       3rd Qu.          Max. 
--8.895688e-02 -4.864626e-03  8.073782e-05  4.757606e-03  7.205819e-02 
+      Min.    1st Qu.     Median    3rd Qu.       Max. 
+-8.896e-02 -4.865e-03  8.074e-05  4.758e-03  7.206e-02 
 
 Coefficients:
                 Estimate Std. Error z-value  Pr(>|z|)    
@@ -16995,8 +16995,8 @@ pmg(formula = form, data = pProduc_unbal, model = "mg")
 Unbalanced Panel: n = 48, T = 15-17, N = 810
 
 Residuals:
-         Min.       1st Qu.        Median       3rd Qu.          Max. 
--0.0762133199 -0.0118256554  0.0002581821  0.0126582504  0.1189647497 
+      Min.    1st Qu.     Median    3rd Qu.       Max. 
+-0.0762133 -0.0118257  0.0002582  0.0126582  0.1189647 
 
 Coefficients:
               Estimate Std. Error z-value  Pr(>|z|)    
@@ -17019,8 +17019,8 @@ pmg(formula = form, data = pProduc_unbal, model = "dmg")
 Unbalanced Panel: n = 48, T = 15-17, N = 810
 
 Residuals:
-         Min.       1st Qu.        Median       3rd Qu.          Max. 
--0.0804741213 -0.0092412667 -0.0002128778  0.0087573036  0.1038122079 
+      Min.    1st Qu.     Median    3rd Qu.       Max. 
+-0.0804741 -0.0092413 -0.0002129  0.0087573  0.1038122 
 
 Coefficients:
               Estimate Std. Error z-value  Pr(>|z|)    
@@ -17043,8 +17043,8 @@ pmg(formula = form, data = pProduc_unbal, model = "cmg", trend = TRUE)
 Unbalanced Panel: n = 48, T = 15-17, N = 810
 
 Residuals:
-         Min.       1st Qu.        Median       3rd Qu.          Max. 
--3.468290e-02 -4.287475e-03  3.962213e-05  4.279189e-03  4.482101e-02 
+      Min.    1st Qu.     Median    3rd Qu.       Max. 
+-3.468e-02 -4.287e-03  3.962e-05  4.279e-03  4.482e-02 
 
 Coefficients:
                  Estimate  Std. Error z-value  Pr(>|z|)    
@@ -17073,8 +17073,8 @@ pmg(formula = form, data = pProduc_unbal, model = "mg", trend = TRUE)
 Unbalanced Panel: n = 48, T = 15-17, N = 810
 
 Residuals:
-         Min.       1st Qu.        Median       3rd Qu.          Max. 
--7.609341e-02 -8.005901e-03 -9.553226e-05  8.611457e-03  1.237588e-01 
+      Min.    1st Qu.     Median    3rd Qu.       Max. 
+-7.609e-02 -8.006e-03 -9.553e-05  8.611e-03  1.238e-01 
 
 Coefficients:
               Estimate Std. Error z-value  Pr(>|z|)    
@@ -17098,8 +17098,8 @@ pmg(formula = form, data = pProduc_unbal, model = "dmg", trend = TRUE)
 Unbalanced Panel: n = 48, T = 15-17, N = 810
 
 Residuals:
-         Min.       1st Qu.        Median       3rd Qu.          Max. 
--0.0900565778 -0.0067352187 -0.0001963401  0.0065986360  0.0676921858 
+      Min.    1st Qu.     Median    3rd Qu.       Max. 
+-0.0900566 -0.0067352 -0.0001963  0.0065986  0.0676922 
 
 Coefficients:
               Estimate Std. Error z-value Pr(>|z|)    
@@ -17118,4 +17118,4 @@ Multiple R-squared: 0.99982
 > 
 > proc.time()
    user  system elapsed 
-   2.84    0.42    3.28 
+   3.21    0.73    3.93 

@@ -1,6 +1,6 @@
 
-R version 4.4.1 (2024-06-14 ucrt) -- "Race for Your Life"
-Copyright (C) 2024 The R Foundation for Statistical Computing
+R version 4.6.2 (2026-10-29 ucrt) -- "Diversified Portfolio"
+Copyright (C) 2026 The R Foundation for Statistical Computing
 Platform: x86_64-w64-mingw32/x64
 
 R is free software and comes with ABSOLUTELY NO WARRANTY.
@@ -51,8 +51,8 @@ individual    0.88699 0.94180 0.975
 theta: 0.9392
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--1.9193535 -0.0707404  0.0065708  0.0796568  2.0250882 
+    Min.  1st Qu.   Median  3rd Qu.     Max. 
+-1.91935 -0.07074  0.00657  0.07966  2.02509 
 
 Coefficients:
                Estimate  Std. Error z-value  Pr(>|z|)    
@@ -108,8 +108,8 @@ individual    0.88699 0.94180 0.975
 theta: 0.9392
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--1.9192710 -0.0705595  0.0065602  0.0794836  2.0248644 
+    Min.  1st Qu.   Median  3rd Qu.     Max. 
+-1.91927 -0.07056  0.00656  0.07948  2.02486 
 
 Coefficients:
                Estimate  Std. Error z-value  Pr(>|z|)    
@@ -164,8 +164,8 @@ individual    0.88699 0.94180 0.975
 theta: 0.9392
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--1.9416123 -0.0680109  0.0064741  0.0769607  2.0178587 
+    Min.  1st Qu.   Median  3rd Qu.     Max. 
+-1.94161 -0.06801  0.00647  0.07696  2.01786 
 
 Coefficients:
                Estimate  Std. Error z-value  Pr(>|z|)    
@@ -219,8 +219,8 @@ individual    0.88699 0.94180 0.975
 theta: 0.9392
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--1.9193535 -0.0707404  0.0065708  0.0796568  2.0250882 
+    Min.  1st Qu.   Median  3rd Qu.     Max. 
+-1.91935 -0.07074  0.00657  0.07966  2.02509 
 
 Coefficients:
                Estimate  Std. Error z-value  Pr(>|z|)    
@@ -276,8 +276,8 @@ individual    0.88699 0.94180 0.975
 theta: 0.9392
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--12.643736  -0.466002   0.043285   0.524739  13.340263 
+    Min.  1st Qu.   Median  3rd Qu.     Max. 
+-12.6437  -0.4660   0.0433   0.5247  13.3403 
 
 Coefficients:
                Estimate  Std. Error z-value  Pr(>|z|)    
@@ -331,8 +331,8 @@ individual    0.88699 0.94180 0.975
 theta: 0.9392
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--12.643192  -0.464811   0.043216   0.523598  13.338789 
+    Min.  1st Qu.   Median  3rd Qu.     Max. 
+-12.6432  -0.4648   0.0432   0.5236  13.3388 
 
 Coefficients:
                Estimate  Std. Error z-value  Pr(>|z|)    
@@ -386,8 +386,8 @@ individual    0.88699 0.94180 0.975
 theta: 0.9392
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--12.790365  -0.448022   0.042648   0.506978  13.292638 
+    Min.  1st Qu.   Median  3rd Qu.     Max. 
+-12.7904  -0.4480   0.0426   0.5070  13.2926 
 
 Coefficients:
                Estimate  Std. Error z-value  Pr(>|z|)    
@@ -421,4 +421,4 @@ Chisq: 6467.37 on 12 DF, p-value: < 2.22e-16
 > 
 > proc.time()
    user  system elapsed 
-   3.03    0.29    3.34 
+   3.43    0.51    3.92 

@@ -1,6 +1,6 @@
 
-R version 4.4.2 (2024-10-31 ucrt) -- "Pile of Leaves"
-Copyright (C) 2024 The R Foundation for Statistical Computing
+R version 4.6.2 (2026-10-29 ucrt) -- "Diversified Portfolio"
+Copyright (C) 2026 The R Foundation for Statistical Computing
 Platform: x86_64-w64-mingw32/x64
 
 R is free software and comes with ABSOLUTELY NO WARRANTY.
@@ -1618,8 +1618,8 @@ individual    0.88699 0.94180 0.975
 theta: 0.9392
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--1.9193535 -0.0707404  0.0065708  0.0796568  2.0250882 
+    Min.  1st Qu.   Median  3rd Qu.     Max. 
+-1.91935 -0.07074  0.00657  0.07966  2.02509 
 
 Coefficients:
                Estimate  Std. Error z-value  Pr(>|z|)    
@@ -1674,8 +1674,8 @@ individual    0.88699 0.94180 0.975
 theta: 0.9392
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--1.9192710 -0.0705595  0.0065602  0.0794836  2.0248644 
+    Min.  1st Qu.   Median  3rd Qu.     Max. 
+-1.91927 -0.07056  0.00656  0.07948  2.02486 
 
 Coefficients:
                Estimate  Std. Error z-value  Pr(>|z|)    
@@ -1891,4 +1891,4 @@ Coefficients:
 > 
 > proc.time()
    user  system elapsed 
-   9.40    1.07   10.51 
+  10.56    0.54   11.06 

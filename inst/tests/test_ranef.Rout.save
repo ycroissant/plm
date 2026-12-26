@@ -1,6 +1,6 @@
 
-R version 4.5.1 (2025-06-13 ucrt) -- "Great Square Root"
-Copyright (C) 2025 The R Foundation for Statistical Computing
+R version 4.6.2 (2026-10-29 ucrt) -- "Diversified Portfolio"
+Copyright (C) 2026 The R Foundation for Statistical Computing
 Platform: x86_64-w64-mingw32/x64
 
 R is free software and comes with ABSOLUTELY NO WARRANTY.
@@ -39,8 +39,8 @@ individual    627.02   25.04 0.732
 theta: 0.8901
 
 Residuals:
-     Min.   1st Qu.    Median   3rd Qu.      Max. 
--61.20952  -8.37807   0.61966   7.47058 126.76616 
+   Min. 1st Qu.  Median 3rd Qu.    Max. 
+ -61.21   -8.38    0.62    7.47  126.77 
 
 Coefficients:
                Estimate  Std. Error  z-value Pr(>|z|)    
@@ -72,8 +72,8 @@ time          33.264   5.767 0.446
 theta: 0.8377
 
 Residuals:
-    Min.  1st Qu.   Median  3rd Qu.     Max. 
--14.6856  -6.2149  -2.5633   3.8027  49.1200 
+   Min. 1st Qu.  Median 3rd Qu.    Max. 
+ -14.69   -6.21   -2.56    3.80   49.12 
 
 Coefficients:
                Estimate  Std. Error z-value  Pr(>|z|)    
@@ -259,8 +259,8 @@ time           10.413   3.227 0.013
 theta: 0.9042 (id) 0.483 (time) 0.4819 (total)
 
 Residuals:
-     Min.   1st Qu.    Median   3rd Qu.      Max. 
--58.61044  -6.72191   0.15599   5.67123 128.33115 
+   Min. 1st Qu.  Median 3rd Qu.    Max. 
+-58.610  -6.722   0.156   5.671 128.331 
 
 Coefficients:
                Estimate  Std. Error  z-value Pr(>|z|)    
@@ -411,4 +411,4 @@ Chisq: 41645.3 on 2 DF, p-value: < 2.22e-16
 > 
 > proc.time()
    user  system elapsed 
-   1.89    0.18    2.03 
+   2.04    0.35    2.39 

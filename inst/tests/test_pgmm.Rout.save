@@ -1,6 +1,6 @@
 
-R version 4.5.1 (2025-06-13 ucrt) -- "Great Square Root"
-Copyright (C) 2025 The R Foundation for Statistical Computing
+R version 4.6.2 (2026-10-29 ucrt) -- "Diversified Portfolio"
+Copyright (C) 2026 The R Foundation for Statistical Computing
 Platform: x86_64-w64-mingw32/x64
 
 R is free software and comes with ABSOLUTELY NO WARRANTY.
@@ -725,8 +725,8 @@ plm(formula = form_cig_OLS, data = Cigar, model = "pooling")
 Balanced Panel: n = 46, T = 29, N = 1334
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--0.2042970 -0.0205536  0.0012857  0.0236424  0.2239515 
+    Min.  1st Qu.   Median  3rd Qu.     Max. 
+-0.20430 -0.02055  0.00129  0.02364  0.22395 
 
 Coefficients:
                    Estimate Std. Error  t-value  Pr(>|t|)    
@@ -753,8 +753,8 @@ plm(formula = form_cig_OLS, data = Cigar, effect = "twoways",
 Balanced Panel: n = 46, T = 29, N = 1334
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--0.1843242 -0.0168631  0.0013432  0.0173047  0.2582479 
+    Min.  1st Qu.   Median  3rd Qu.     Max. 
+-0.18432 -0.01686  0.00134  0.01730  0.25825 
 
 Coefficients:
                   Estimate Std. Error  t-value  Pr(>|t|)    
@@ -1068,4 +1068,4 @@ lag(log(real_c))      log(real_p)  log(real_pimin)    log(real_ndi)
 > 
 > proc.time()
    user  system elapsed 
-  20.51    1.89   22.50 
+  22.81    1.21   24.15 

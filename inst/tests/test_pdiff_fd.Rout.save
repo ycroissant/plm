@@ -1,7 +1,7 @@
 
-R version 4.2.0 (2022-04-22 ucrt) -- "Vigorous Calisthenics"
-Copyright (C) 2022 The R Foundation for Statistical Computing
-Platform: x86_64-w64-mingw32/x64 (64-bit)
+R version 4.6.2 (2026-10-29 ucrt) -- "Diversified Portfolio"
+Copyright (C) 2026 The R Foundation for Statistical Computing
+Platform: x86_64-w64-mingw32/x64
 
 R is free software and comes with ABSOLUTELY NO WARRANTY.
 You are welcome to redistribute it under certain conditions.
@@ -33,8 +33,8 @@ Balanced Panel: n = 10, T = 20, N = 200
 Observations used in estimation: 190
 
 Residuals:
-       Min.     1st Qu.      Median     3rd Qu.        Max. 
--200.889558  -13.889063    0.016677    9.504223  195.634938 
+     Min.   1st Qu.    Median   3rd Qu.      Max. 
+-200.8896  -13.8891    0.0167    9.5042  195.6349 
 
 Coefficients:
               Estimate Std. Error t-value  Pr(>|t|)    
@@ -198,4 +198,4 @@ attr(,"cluster")
 > 
 > proc.time()
    user  system elapsed 
-   2.03    0.18    2.20 
+   1.32    0.20    1.50 

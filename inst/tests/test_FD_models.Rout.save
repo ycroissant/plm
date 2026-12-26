@@ -1,6 +1,6 @@
 
-R version 4.5.1 (2025-06-13 ucrt) -- "Great Square Root"
-Copyright (C) 2025 The R Foundation for Statistical Computing
+R version 4.6.2 (2026-10-29 ucrt) -- "Diversified Portfolio"
+Copyright (C) 2026 The R Foundation for Statistical Computing
 Platform: x86_64-w64-mingw32/x64
 
 R is free software and comes with ABSOLUTELY NO WARRANTY.
@@ -50,8 +50,8 @@ Balanced Panel: n = 48, T = 17, N = 816
 Observations used in estimation: 768
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--0.0852334 -0.0108348  0.0016016  0.0126813  0.1024759 
+   Min. 1st Qu.  Median 3rd Qu.    Max. 
+-0.0852 -0.0108  0.0016  0.0127  0.1025 
 
 Coefficients:
                Estimate  Std. Error t-value  Pr(>|t|)    
@@ -79,8 +79,8 @@ Unbalanced Panel: n = 48, T = 8-17, N = 802
 Observations used in estimation: 754
 
 Residuals:
-      Min.    1st Qu.     Median    3rd Qu.       Max. 
--0.0852542 -0.0107736  0.0016319  0.0128760  0.1022295 
+    Min.  1st Qu.   Median  3rd Qu.     Max. 
+-0.08525 -0.01077  0.00163  0.01288  0.10223 
 
 Coefficients:
                Estimate  Std. Error t-value  Pr(>|t|)    
@@ -368,4 +368,4 @@ attr(,"cluster")
 > 
 > proc.time()
    user  system elapsed 
-   1.81    0.21    2.04 
+   1.53    0.17    1.65 
