@@ -1,3 +1,6 @@
+# test file for fix #83 of bug https://github.com/ycroissant/plm/issues/60
+# bug was introduced 05 August 2021/plm 2-4-3 by a simply typo in commit c82581e
+
 library(plm)
 
 if (requireNamespace("statmod", quietly = TRUE)) {
