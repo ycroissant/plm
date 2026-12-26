@@ -12,6 +12,8 @@ subtitle: plm - Linear Models for Panel Data - A set of estimators and tests for
 * Fix the random-effects gradient in `pldv()` for upper-censored responses (a regression introduced 05 August 2021/plm 2.4-3),
   thanks to @Tanguy-Richard for reporting and Mark Colley (@M-Colley) for fixing
   ([#60](https://github.com/ycroissant/plm/issues/60)).
+* `pvar()`: single `NA` values are now removed before checking for variation. Before, one `NA` in a group was reported as
+  "all NA" and could make a varying variable appear to have no variation.
 * First Vignette: fixed rendering of labelled equations, thanks to @travis-leith for reporting and Mark Colley (@M-Colley) for fixing
   ([#69](https://github.com/ycroissant/plm/issues/69)).
 
