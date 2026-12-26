@@ -766,7 +766,7 @@ make.dummies.default <- function(x, base = 1L, base.add = TRUE, ...) {
   # if requested, add reference level to dummy matrix in 1st position
   if(base.add) {
     lvl.base <- levels(x)[base]
-    dummies <- cbind(c(1, rep(0, NROW(dummies)-1)), dummies)
+    dummies <- cbind(as.numeric(seq_along(lvl) == base), dummies)
     colnames(dummies) <- c(lvl.base, colnames(dummies)[-1L])  
   }
   dummies # is a matrix
