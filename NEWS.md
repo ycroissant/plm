@@ -9,7 +9,8 @@ subtitle: plm - Linear Models for Panel Data - A set of estimators and tests for
 
 # Changes relative to current CRAN version 2.6-7
 
-* (none so far)
+* First Vignette: fixed rendering of labelled equations, thanks to @travis-leith for reporting and Mark Colley (@M-Colley) for fixing
+  ([#69](https://github.com/ycroissant/plm/issues/69)).
 
 
 # 2.6-7
