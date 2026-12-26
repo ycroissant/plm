@@ -136,6 +136,12 @@ llc_trend <- purtest(pG$value, test = "levinlin", exo = "trend", lags = 0, dfcor
 summary(llc_trend)
 
 
+# a vector of lags (one per individual) gave an NA statistic for levinlin
+llc_lag2 <- purtest(pG$value, test = "levinlin", exo = "intercept", lags = 2)
+llc_lag2v <- purtest(pG$value, test = "levinlin", exo = "intercept", lags = rep(2, 10))
+stopifnot(isTRUE(all.equal(llc_lag2v$statistic$statistic, llc_lag2$statistic$statistic)))
+
+
 ## Simes Test for panels by Hanck
 phansitest(llc)
 phansitest(llc_int)
