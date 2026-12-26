@@ -14,6 +14,8 @@ subtitle: plm - Linear Models for Panel Data - A set of estimators and tests for
   ([#60](https://github.com/ycroissant/plm/issues/60)).
 * First Vignette: fixed rendering of labelled equations, thanks to @travis-leith for reporting and Mark Colley (@M-Colley) for fixing
   ([#69](https://github.com/ycroissant/plm/issues/69)).
+* `make.dummies()` for (p)data.frames: keep the row order of the input (the index of a `pdata.frame` could be assigned to the
+  wrong rows) and return numeric instead of character dummy columns.
 
 
 # 2.6-7

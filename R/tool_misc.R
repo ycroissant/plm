@@ -779,9 +779,14 @@ make.dummies.data.frame <- function(x, col, base = 1L, base.add = TRUE, ...) {
   stopifnot(inherits(col, "character"))
   dum.mat <- make.dummies.default(x[ , col], base, base.add) # dummy matrix
   colnames(dum.mat) <- paste0(col, colnames(dum.mat))
-  dum.df <- data.frame(cbind("merge.col" = rownames(dum.mat), dum.mat))
- 
-  merge(x, dum.df, by.x = col, by.y = "merge.col", sort = FALSE)
+  dum.df <- data.frame("merge.col" = rownames(dum.mat), dum.mat)
+
+  # merge() does not keep the row order, so restore it
+  x$.row <- seq_len(nrow(x))
+  res <- merge(x, dum.df, by.x = col, by.y = "merge.col", all.x = TRUE, sort = FALSE)
+  res <- res[order(res$.row), names(res) != ".row"]
+  rownames(res) <- NULL
+  res
 }
 
 #' @rdname make.dummies
@@ -793,7 +798,7 @@ make.dummies.pdata.frame <- function(x, col, base = 1L, base.add = TRUE, ...) {
 #  drop.idx <- anyNA(idx.pos)
   idx <- attr(x, "index")
   res <- make.dummies.data.frame(x, col, base, base.add)
-  # add back pdata.frame features (assumption is: merge did not change order of original data.frame)
+  # add back pdata.frame features (the data.frame method keeps the row order)
   attr(res, "index") <- idx
   class(res) <- c("pdata.frame", class(res))
   res
