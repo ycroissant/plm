@@ -576,7 +576,7 @@ pgmm <- function(formula, data, subset, na.action,
     coef2s <- as.numeric(crossprod(B2, Y2))
     names(coef2s) <- names.coef
     coefficients <- list("step1" = coef1s, "step2" = coef2s)
-    
+    sigma2 <- NULL 
     # calc. residuals with coefs from 2nd step
     residuals <- lapply(yX, function(x){
                            nz <- rownames(x)
@@ -593,6 +593,7 @@ pgmm <- function(formula, data, subset, na.action,
      K <- length(coefficients)
      n <- sum(e != 0)
      sigma2 <- c(crossprod(e) / (2 * (n - K)))
+#stop()
      vcov <- sigma2 * B1
   }
   
@@ -813,7 +814,7 @@ summary.pgmm <- function(object, robust = TRUE, time.dummies = FALSE, ...) {
   vv <- if(robust) vcovHC(object) else vcov(object)
   K <- if(model == "onestep") length(object$coefficients)
        else                   length(object$coefficients[[2L]])
-  object$sargan <- sargan(object, weights = "twosteps") # TODO: why always "twosteps"?
+  object$sargan <- sargan(object, weights = model)
   object$m1 <- mtest(object, order = 1L, vcov = if(!robust) NULL else vv)
   # mtest with order = 2 is only feasible if more than 2 observations are present
   if(NROW(object$model[[1L]]) > 2L) object$m2 <- mtest(object, order = 2L, vcov = if(!robust) NULL else vv)

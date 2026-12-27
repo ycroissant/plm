@@ -3,6 +3,10 @@ data("EmplUK", package = "plm")
 
 ############################ one-step FD models ###############################
 
+## gretl: 
+# open abdata.gdt
+# dpanel 2 ; n const w w(-1) k k(-1) k(-2) ys ys(-1) ys(-2) --time-dummies --asy --dpdstyle
+
 # Arellano/Bond 1991, Table 4, column (a1) (has robust SEs)
 ab.a1 <- pgmm(log(emp) ~ lag(log(emp), 1:2) + lag(log(wage), 0:1)
               + lag(log(capital), 0:2) + lag(log(output), 0:2) | lag(log(emp), 2:99),
