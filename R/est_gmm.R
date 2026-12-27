@@ -543,7 +543,7 @@ pgmm <- function(formula, data, subset, na.action,
     warning("the first-step matrix is singular, a general inverse is used")
     ginv(A1)
   } else solve(A1)
-  A1 <- A1 * length(W)
+  #A1 <- A1 * length(W)
 
   # coefficients: Roodman (2019) formula (13, upper part for beta1) with B1 = (X'Z(Z'HZ)^(-1)Z'X)^(-1), A1 = (Z'HZ)^(-1)
   t.CP.WX.A1 <- t(crossprod(WX, A1))
@@ -558,8 +558,16 @@ pgmm <- function(formula, data, subset, na.action,
                       as.vector(x[ , 1L] - crossprod(t(x[ , -1L, drop = FALSE]), coefficients)))
   
   ## TODO KT
-  CPresid <- crossprod(unlist(residuals))
-  sig2 <- as.numeric(CPresid / (pdim$nT$N - NCOL(B1)))
+  
+  # calc. conventional (non-robust) vcov
+  # see Doornik/Arellano/Bond (2012), p. 31 (formula for V^hat1 with sig2 as in (4) on p. 30)
+  e <- unlist(residuals)
+  N <- length(W)
+  K <- length(coefficients)
+  n <- sum(e != 0)
+  sig2 <- c(crossprod(e) / (2 * (n - K)))
+  
+  
 #  vcov <- sig2 * B1
 
   # A2 is also needed  for "onestep" model in vcovHC.pgmm, hence calc. here and 
@@ -588,7 +596,7 @@ pgmm <- function(formula, data, subset, na.action,
                            names(z) <- nz
                            z})
   } else {
-    vcov <- B1
+    vcov <- sig2 * B1
   }
   
   rownames(vcov) <- colnames(vcov) <- names.coef
@@ -902,7 +910,7 @@ mtest.pgmm <- function(object, order = 1L, vcov = NULL, ...) {
   X <- lapply(object$model, function(x) x[ , -1L, drop = FALSE])
   W <- object$W
   A <- if(model == "onestep") object$A1 else object$A2
-  B <- object$vcov # object$vcov is "B1" for one-step and "B2" for two-steps model
+  B <- object$B1 # object$vcov is "B1" for one-step and "B2" for two-steps model
   EX  <- Reduce("+", mapply(crossprod, residl, X, SIMPLIFY = FALSE))  # wW # v_-2X*
   XZ  <- Reduce("+", mapply(crossprod, W,      X, SIMPLIFY = FALSE))
   V <- mapply(tcrossprod, resid, SIMPLIFY = FALSE)
@@ -924,9 +932,6 @@ mtest.pgmm <- function(object, order = 1L, vcov = NULL, ...) {
   denom.H <- EVE.H - 2 * EX.H %*% B %*% t(XZ) %*% A %*% ZVE.H + EX.H %*% vv %*% t(EX.H)
   stat.H <- as.numeric(num / sqrt(denom.H))
   
-  # ab.b:
-  # order = 1, vcov = NULL > m1 = -2.826
-  # order = 2, vcov = NULL > m2 = -0.327  > denom = 0.05389
   
   if(!is.null(vcov)) vcov <- paste0(", vcov: ", deparse(substitute(vcov)))
   method <- paste0("Arellano-Bond autocorrelation test of degree ", order, vcov)
