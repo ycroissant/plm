@@ -859,7 +859,6 @@ purtest <- function(object, data = NULL, index = NULL,
     if(length(lags) == 1L) lags <- rep(lags, n)
     else{
       if(length(lags) != n) stop("lags should be of length 1 or n")
-      else lags <- as.list(lags)
     }
   }
   else{ # one of the lag selection procedures SIC, AIC, or Hall
