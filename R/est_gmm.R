@@ -938,6 +938,7 @@ mtest.pgmm <- function(object, order = 1L, vcov = NULL, ...) {
   EVE <- Reduce("+", mapply(function(v, e)    t(e) %*% v %*% e,    V, residl, SIMPLIFY = FALSE))
   ZVE <- Reduce("+", mapply(function(w, v, e) t(w) %*% v %*% e, W, V, residl, SIMPLIFY = FALSE))
 
+  # Arellano/Bond (1991), formula (8) with (9) [p. 282] / Doornik/Arellano/Bond (2012), formulae (6), (7) [p. 32]
   num <- Reduce("+", mapply(crossprod, resid, residl, SIMPLIFY = FALSE))
   denom <- EVE - 2 * EX %*% B %*% t(XZ) %*% A %*% ZVE + EX %*% vv %*% t(EX)
   stat <- as.numeric(num / sqrt(denom))
