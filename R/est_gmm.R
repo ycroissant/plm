@@ -543,7 +543,7 @@ pgmm <- function(formula, data, subset, na.action,
     warning("the first-step matrix is singular, a general inverse is used")
     ginv(A1)
   } else solve(A1)
-  #A1 <- A1 * length(W) # TODO: check
+  # A1 <- A1 * length(W) # TODO: needs to be deleted
 
   # coefficients: Roodman (2009) formula (13, upper part for beta1) with B1 = [X'Z (Z'HZ)^(-1) Z'X]^(-1), A1 = (Z'HZ)^(-1)
   t.CP.WX.A1 <- t(crossprod(WX, A1))
@@ -592,9 +592,8 @@ pgmm <- function(formula, data, subset, na.action,
      N <- length(W)
      K <- length(coefficients)
      n <- sum(e != 0)
-     sig2 <- c(crossprod(e) / (2 * (n - K)))
-     vcov <- sig2 * B1
-       
+     sigma2 <- c(crossprod(e) / (2 * (n - K)))
+     vcov <- sigma2 * B1
   }
   
   rownames(vcov) <- colnames(vcov) <- names.coef
@@ -620,6 +619,7 @@ pgmm <- function(formula, data, subset, na.action,
                  A2            = A2,
                  B1            = B1,
                  B2            = B2,
+                 sigma2        = sigma2, # TODO
                  call          = cl,
                  args          = args)
   
@@ -1051,6 +1051,7 @@ sargan <- function(object, ...) {
 #' @rdname sargan
 #' @export
 sargan.pgmm <- function(object, weights = c("twosteps", "onestep"), ...) {
+  # Arellano/Bond (1991), p. 282: "no robust chi-square Sargan test based on one-step estimates is available"
   if (!inherits(object, "pgmm")) stop("argument 'object' needs to be class 'pgmm'")
   weights <- match.arg(weights)
   model <- describe(object, "model")
@@ -1060,6 +1061,11 @@ sargan.pgmm <- function(object, weights = c("twosteps", "onestep"), ...) {
   p <- ncol(object$W[[1L]])
   A <- if(weights == "onestep") object$A1 else object$A2
   stat <- as.numeric(tcrossprod(z, crossprod(z, A)))
+  
+  # see Doornik/Arellano/Bond (2012), p. 32 > S1 / Arellano/Bond (1991), p. 282 > s1
+  # for the onestep case
+  if(weights == "onestep") stat <- stat / object$sigma2
+  
   parameter <- p - Ktot
   names(parameter) <- "df"
   names(stat) <- "chisq"
