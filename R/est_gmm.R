@@ -543,13 +543,13 @@ pgmm <- function(formula, data, subset, na.action,
     warning("the first-step matrix is singular, a general inverse is used")
     ginv(A1)
   } else solve(A1)
-  A1 <- A1 * length(W)
+  #A1 <- A1 * length(W) # TODO: check
 
-  # coefficients: Roodman (2009) formula (13, upper part for beta1) with B1 = (X'Z(Z'HZ)^(-1)Z'X)^(-1), A1 = (Z'HZ)^(-1)
+  # coefficients: Roodman (2009) formula (13, upper part for beta1) with B1 = [X'Z (Z'HZ)^(-1) Z'X]^(-1), A1 = (Z'HZ)^(-1)
   t.CP.WX.A1 <- t(crossprod(WX, A1))
   B1 <- solve(crossprod(WX, t.CP.WX.A1))
   Y1 <- crossprod(t.CP.WX.A1, Wy)
-  coefficients <- as.numeric(crossprod(B1, Y1))
+  coefficients <- as.numeric(crossprod(B1, Y1)) # 1st step coefficients
   
   if (effect == "twoways") names.coef <- c(names.coef, namesV)
   names(coefficients) <- names.coef
@@ -571,9 +571,9 @@ pgmm <- function(formula, data, subset, na.action,
   if (model == "twosteps") {
     coef1s <- coefficients
     t.CP.WX.A2 <- t(crossprod(WX, A2))
+    B2 <- solve(crossprod(WX, t.CP.WX.A2))
     Y2 <- crossprod(t.CP.WX.A2, Wy)
-    vcov <- solve(crossprod(WX, t.CP.WX.A2)) # "B2"
-    coef2s <- as.numeric(crossprod(vcov, Y2))
+    coef2s <- as.numeric(crossprod(B2, Y2))
     names(coef2s) <- names.coef
     coefficients <- list("step1" = coef1s, "step2" = coef2s)
     
@@ -583,8 +583,18 @@ pgmm <- function(formula, data, subset, na.action,
                            z <- as.vector(x[ , 1L] - crossprod(t(x[ , -1L, drop = FALSE]), coef2s))
                            names(z) <- nz
                            z})
-  } else {
-    vcov <- B1
+    vcov <- B2
+  } else { # model = "onestep"
+    B2 <- NULL
+    # calc. conventional (non-robust) vcov
+    # see Doornik/Arellano/Bond (2012), p. 31 (formula for V^hat1 with sig2 as in (4) on p. 30)
+     e <- unlist(residuals)
+     N <- length(W)
+     K <- length(coefficients)
+     n <- sum(e != 0)
+     sig2 <- c(crossprod(e) / (2 * (n - K)))
+     vcov <- sig2 * B1
+       
   }
   
   rownames(vcov) <- colnames(vcov) <- names.coef
@@ -609,6 +619,7 @@ pgmm <- function(formula, data, subset, na.action,
                  A1            = A1,
                  A2            = A2,
                  B1            = B1,
+                 B2            = B2,
                  call          = cl,
                  args          = args)
   
@@ -802,7 +813,7 @@ summary.pgmm <- function(object, robust = TRUE, time.dummies = FALSE, ...) {
   vv <- if(robust) vcovHC(object) else vcov(object)
   K <- if(model == "onestep") length(object$coefficients)
        else                   length(object$coefficients[[2L]])
-  object$sargan <- sargan(object, "twosteps")
+  object$sargan <- sargan(object, weights = "twosteps") # TODO: why always "twosteps"?
   object$m1 <- mtest(object, order = 1L, vcov = if(!robust) NULL else vv)
   # mtest with order = 2 is only feasible if more than 2 observations are present
   if(NROW(object$model[[1L]]) > 2L) object$m2 <- mtest(object, order = 2L, vcov = if(!robust) NULL else vv)
@@ -919,7 +930,8 @@ mtest.pgmm <- function(object, order = 1L, vcov = NULL, ...) {
   X <- lapply(object$model, function(x) x[ , -1L, drop = FALSE])
   W <- object$W
   A <- if(model == "onestep") object$A1 else object$A2
-  B <- object$vcov # object$vcov is "B1" for one-step and "B2" for two-steps model
+  B <- if(model == "onestep") object$B1 else object$B2
+  
   EX  <- Reduce("+", mapply(crossprod, residl, X, SIMPLIFY = FALSE))
   XZ  <- Reduce("+", mapply(crossprod, W,      X, SIMPLIFY = FALSE))
   V <- mapply(tcrossprod, resid, SIMPLIFY = FALSE)
