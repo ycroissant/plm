@@ -5,7 +5,7 @@ subtitle: plm - Linear Models for Panel Data - A set of estimators and tests for
           (development repository <https://github.com/ycroissant/plm/>)
 ---
 
-### 2.6-9999 Development version
+### 2.6-7.9999 Development version
 
 # Changes relative to current CRAN version 2.6-7
 
@@ -22,7 +22,7 @@ subtitle: plm - Linear Models for Panel Data - A set of estimators and tests for
 * First Vignette: fixed rendering of labelled equations, thanks to @travis-leith for reporting and Mark Colley (@M-Colley) for fixing
   ([#69](https://github.com/ycroissant/plm/issues/69)).
 * Documentation of dataset `Hedonic` now has better information about variables' scaling (addressing [#91](https://github.com/ycroissant/plm/issues/91),
-  thanks to Devon Merancio of  Open Question Register for notifying.
+  thanks to Devon Merancio of Open Question Register for notifying.
 
 
 # 2.6-7
