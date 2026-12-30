@@ -95,7 +95,7 @@ plm(form_dummies, data = pGrun.dummies, model = "pooling") # last dummy is dropp
 plm(inv ~ value + capital + factor(firm), data = pGrun, model = "pooling")
 }
 \seealso{
-\code{\link[stats:contrast]{stats::contr.treatment()}}, \code{\link[stats:contrasts]{stats::contrasts()}}
+\code{\link[stats:contr.treatment]{stats::contr.treatment()}}, \code{\link[stats:contrasts]{stats::contrasts()}}
 }
 \author{
 Kevin Tappe

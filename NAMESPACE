@@ -283,71 +283,83 @@ import(Formula)
 importFrom(MASS,ginv)
 importFrom(Rdpack,reprompt)
 importFrom(bdsmatrix,bdsmatrix)
-importFrom(collapse,GRP)
-importFrom(collapse,GRPN)
-importFrom(collapse,dapply)
-importFrom(collapse,fbetween)
-importFrom(collapse,fdroplevels)
-importFrom(collapse,fhdwithin)
-importFrom(collapse,fwithin)
-importFrom(collapse,gsplit)
-importFrom(collapse,rsplit)
-importFrom(grDevices,heat.colors)
-importFrom(grDevices,rainbow)
-importFrom(graphics,abline)
-importFrom(graphics,axis)
-importFrom(graphics,barplot)
-importFrom(graphics,legend)
-importFrom(graphics,lines)
-importFrom(graphics,plot)
-importFrom(graphics,points)
+importFrom(collapse,
+  GRP,
+  GRPN,
+  dapply,
+  fbetween,
+  fdroplevels,
+  fhdwithin,
+  fwithin,
+  gsplit,
+  rsplit
+)
+importFrom(grDevices,
+  heat.colors,
+  rainbow
+)
+importFrom(graphics,
+  abline,
+  axis,
+  barplot,
+  legend,
+  lines,
+  plot,
+  points
+)
 importFrom(lattice,xyplot)
-importFrom(lmtest,bgtest)
-importFrom(lmtest,dwtest)
+importFrom(lmtest,
+  bgtest,
+  dwtest
+)
 importFrom(maxLik,maxLik)
-importFrom(nlme,fixef)
-importFrom(nlme,lme)
-importFrom(nlme,ranef)
+importFrom(nlme,
+  fixef,
+  lme,
+  ranef
+)
 importFrom(sandwich,vcovHC)
-importFrom(stats,.lm.fit)
-importFrom(stats,alias)
-importFrom(stats,approx)
-importFrom(stats,as.formula)
-importFrom(stats,ave)
-importFrom(stats,coef)
-importFrom(stats,coefficients)
-importFrom(stats,contr.treatment)
-importFrom(stats,cor)
-importFrom(stats,delete.response)
-importFrom(stats,deviance)
-importFrom(stats,df.residual)
-importFrom(stats,dnorm)
-importFrom(stats,fitted)
-importFrom(stats,formula)
-importFrom(stats,lag)
-importFrom(stats,lm)
-importFrom(stats,lm.fit)
-importFrom(stats,model.frame)
-importFrom(stats,model.matrix)
-importFrom(stats,model.response)
-importFrom(stats,model.weights)
-importFrom(stats,na.omit)
-importFrom(stats,nobs)
-importFrom(stats,p.adjust)
-importFrom(stats,pchisq)
-importFrom(stats,pf)
-importFrom(stats,pnorm)
-importFrom(stats,printCoefmat)
-importFrom(stats,pt)
-importFrom(stats,qnorm)
-importFrom(stats,reshape)
-importFrom(stats,resid)
-importFrom(stats,residuals)
-importFrom(stats,sd)
-importFrom(stats,setNames)
-importFrom(stats,terms)
-importFrom(stats,update)
-importFrom(stats,var)
-importFrom(stats,vcov)
-importFrom(stats,weighted.mean)
+importFrom(stats,
+  .lm.fit,
+  alias,
+  approx,
+  as.formula,
+  ave,
+  coef,
+  coefficients,
+  contr.treatment,
+  cor,
+  delete.response,
+  deviance,
+  df.residual,
+  dnorm,
+  fitted,
+  formula,
+  lag,
+  lm,
+  lm.fit,
+  model.frame,
+  model.matrix,
+  model.response,
+  model.weights,
+  na.omit,
+  nobs,
+  p.adjust,
+  pchisq,
+  pf,
+  pnorm,
+  printCoefmat,
+  pt,
+  qnorm,
+  reshape,
+  resid,
+  residuals,
+  sd,
+  setNames,
+  terms,
+  update,
+  var,
+  vcov,
+  weighted.mean
+)
 importFrom(zoo,index)

@@ -79,6 +79,7 @@ Useful links:
 
 Authors:
 \itemize{
+  \item Kevin Tappe \email{kevin.tappe@bwi.uni-stuttgart.de}
   \item Yves Croissant \email{yves.croissant@univ-reunion.fr}
   \item Giovanni Millo \email{giovanni.millo@deams.units.it}
 }
