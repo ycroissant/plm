@@ -20,6 +20,8 @@ subtitle: plm - Linear Models for Panel Data - A set of estimators and tests for
 * `purtest()`: fix an `NA` statistic for `test = "levinlin"` when `lags` is a vector with one value per individual.
 * First Vignette: fixed rendering of labelled equations, thanks to @travis-leith for reporting and Mark Colley (@M-Colley) for fixing
   ([#69](https://github.com/ycroissant/plm/issues/69)).
+* Documentation of dataset `Hedonic` now has better information about variables' scaling (addressing [#91](https://github.com/ycroissant/plm/issues/69),
+  thanks to Devon Merancio of  Open Question Register for notifying.
 
 
 # 2.6-7
