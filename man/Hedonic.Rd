@@ -5,7 +5,7 @@
 \alias{Hedonic}
 \title{Hedonic Prices of Census Tracts in the Boston Area}
 \format{
-A dataframe containing:
+A dataframe containing the following variables, partyl transformed (see Notes):
 \describe{
 \item{mv}{median value of owner--occupied homes}
 \item{crim}{crime rate}
@@ -19,7 +19,7 @@ A dataframe containing:
 \item{rad}{index of accessibility to radial highways}
 \item{tax}{full value property tax rate ($/$10,000)}
 \item{ptratio}{pupil/teacher ratio}
-\item{blacks}{proportion of blacks in the population}
+\item{blacks}{1000*(BK-0.62)^2 where BK is proportion of blacks in the population}
 \item{lstat}{proportion of population that is lower status}
 \item{townid}{town identifier} }
 }
@@ -32,8 +32,11 @@ Online complements to Baltagi (2013):
 
 \url{https://bcs.wiley.com/he-bcs/Books?action=resource&bcsId=4338&itemId=1118672321&resourceId=13452}
 }
+\usage{
+data(Hedonic)
+}
 \description{
-A cross-section
+A cross-section, 506 Census tracts in the Boston area in 1970.
 }
 \details{
 \emph{number of observations} : 506
@@ -42,13 +45,31 @@ A cross-section
 
 \emph{country} : United States
 }
+\note{
+Various versions of the dataset are available online, e.g., in package
+\pkg{MASS} as \code{Boston}.
+Relative to the \code{Boston} data set, the variables in \code{Hedonic} are partly
+transformed in the textbook source:
+
+\itemize{
+\item mv is \code{log(Boston$medv*1000)}.
+\item rm is \code{Boston$rm^2}.
+\item dis is \code{log(Boston$dis)}.
+\item rad is \code{log(Boston$rad)}.
+\item black is \code{Boston$black/1000}.
+\item lstat is \code{log(Boston$lstat/100)}.
+\item nox is \code{(Boston$nox*10)^2}.
+}
+
+Moreover, \insertCite{GILLEY:PACE:96;textual}{plm}
+revisited the data used by Harrison/Rubinfeld and rechecked the data vs. the
+original census data and found issues like miscodings.
+}
 \references{
 \insertRef{BALT:01}{plm}
-
 \insertRef{BALT:13}{plm}
-
 \insertRef{BESL:KUH:WELS:80}{plm}
-
 \insertRef{HARR:RUBI:78}{plm}
+\insertRef{GILLEY:PACE:96}{plm}
 }
 \keyword{datasets}
