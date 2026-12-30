@@ -1,6 +1,6 @@
 Package: plm
-Version: 2.6-9999
-Date: 2025-11-13
+Version: 2.6-7.9999
+Date: 2026-12-30
 Title: Linear Models for Panel Data
 Authors@R: c(person(given = "Yves",      family = "Croissant",    role = c("aut"), email = "yves.croissant@univ-reunion.fr"),
              person(given = "Giovanni",  family = "Millo",        role = c("aut"), email = "giovanni.millo@deams.units.it"),
@@ -29,7 +29,7 @@ License: GPL (>=2)
 VignetteBuilder: knitr
 URL: https://cran.r-project.org/package=plm, https://github.com/ycroissant/plm
 BugReports: https://github.com/ycroissant/plm/issues
-RoxygenNote: 7.3.2
 Roxygen: list(markdown = TRUE)
 RdMacros: Rdpack
 Encoding: UTF-8
+Config/roxygen2/version: 8.1.2

@@ -446,7 +446,7 @@ punbalancedness.panelmodel <- function(x, ...) {
 myvar <- function(x){
   ## non-exported
   x.na <- is.na(x)
-  if(anyNA(x.na)) x <- x[!x.na]
+  if(any(x.na)) x <- x[!x.na]
   n <- length(x)
 
   if(n <= 1L) {

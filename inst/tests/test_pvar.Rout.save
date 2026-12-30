@@ -1,7 +1,7 @@
 
-R version 4.3.0 (2023-04-21 ucrt) -- "Already Tomorrow"
-Copyright (C) 2023 The R Foundation for Statistical Computing
-Platform: x86_64-w64-mingw32/x64 (64-bit)
+R version 4.6.2 (2026-10-29 ucrt) -- "Diversified Portfolio"
+Copyright (C) 2026 The R Foundation for Statistical Computing
+Platform: x86_64-w64-mingw32/x64
 
 R is free software and comes with ABSOLUTELY NO WARRANTY.
 You are welcome to redistribute it under certain conditions.
@@ -27,17 +27,15 @@ Type 'q()' to quit R.
 > Grunfeld_1NA_nonvari[21:200, "capital"] <- Grunfeld_1NA_nonvari[21:200, "firm"]
 > print(pvar(Grunfeld_1NA_nonvari))
 no time variation:       firm capital 
-no individual variation: year capital 
+no individual variation: year 
 all NA in time dimension for at least one individual:  capital 
-all NA in ind. dimension for at least one time period: capital 
 > 
 > Grunfeld_1NA_nonvari_time <- Grunfeld
 > Grunfeld_1NA_nonvari_time[Grunfeld_1NA_nonvari_time$year == 1935, "capital"] <- NA
 > Grunfeld_1NA_nonvari_time[Grunfeld_1NA_nonvari_time$year != 1935, "capital"] <- Grunfeld_1NA_nonvari_time[Grunfeld_1NA_nonvari_time$year != 1935, "year"]
 > print(pvar(Grunfeld_1NA_nonvari_time))
-no time variation:       firm capital 
+no time variation:       firm 
 no individual variation: year capital 
-all NA in time dimension for at least one individual:  capital 
 all NA in ind. dimension for at least one time period: capital 
 > 
 > 
@@ -46,35 +44,31 @@ all NA in ind. dimension for at least one time period: capital
 > Grunfeld_1NA[1:20, "capital"] <- NA
 > print(pvar(Grunfeld_1NA))
 no time variation:       firm 
-no individual variation: year capital 
+no individual variation: year 
 all NA in time dimension for at least one individual:  capital 
-all NA in ind. dimension for at least one time period: capital 
 > 
 > Grunfeld_2NA <- Grunfeld
 > Grunfeld_2NA[1:20, "capital"] <- NA
 > Grunfeld_2NA[21:40, "value"] <- NA
 > print(pvar(Grunfeld_2NA))
 no time variation:       firm 
-no individual variation: year value capital 
+no individual variation: year 
 all NA in time dimension for at least one individual:  value capital 
-all NA in ind. dimension for at least one time period: value capital 
 > 
 > 
 > ## one time period all NA -> id dimension affected
 > Grunfeld_1NA_time <- Grunfeld
 > Grunfeld_1NA_time[Grunfeld_1NA_time$year == 1935, "capital"] <- NA
 > print(pvar(Grunfeld_1NA_time))
-no time variation:       firm capital 
+no time variation:       firm 
 no individual variation: year 
-all NA in time dimension for at least one individual:  capital 
 all NA in ind. dimension for at least one time period: capital 
 > 
 > Grunfeld_2NA_time <- Grunfeld
 > Grunfeld_2NA_time[Grunfeld_2NA_time$year == 1935, c("value", "capital")] <- NA
 > print(pvar(Grunfeld_2NA_time))
-no time variation:       firm value capital 
+no time variation:       firm 
 no individual variation: year 
-all NA in time dimension for at least one individual:  value capital 
 all NA in ind. dimension for at least one time period: value capital 
 > 
 > 
@@ -87,17 +81,19 @@ all NA in ind. dimension for at least one time period: value capital
 > Grunfeld_1var1NA <- Grunfeld_1var
 > Grunfeld_1var1NA[c(1:20), "capital"] <- NA
 > print(pvar(Grunfeld_1var1NA))
-no individual variation: capital 
 all NA in time dimension for at least one individual:  capital 
-all NA in ind. dimension for at least one time period: capital 
 > 
 > Grunfeld_1var1NA_time <- Grunfeld_1var
 > Grunfeld_1var1NA_time[c(1,21,41,61,81,101,121,141,161,181), "capital"] <- NA
 > print(pvar(Grunfeld_1var1NA_time))
-no time variation:       capital 
-all NA in time dimension for at least one individual:  capital 
 all NA in ind. dimension for at least one time period: capital 
 > 
+> 
+> # single NAs must not count as 'all NA' or hide variation (Github #87)
+> pvar_1NA <- pvar(data.frame(id = c(1,1,1,2,2,2), time = c(1,2,3,1,2,3),
++                             x  = c(1,2,NA,3,4,NA)), index = c("id", "time"))
+> stopifnot(pvar_1NA$time.variation[["x"]], pvar_1NA$id.variation[["x"]],
++           !pvar_1NA$time.variation_anyNA[["x"]])
 > 
 > ## data.frame 
 > print(pvar(Grunfeld, index=c("firm")))
@@ -159,4 +155,4 @@ no individual variation: capital
 > 
 > proc.time()
    user  system elapsed 
-   2.65    0.35    3.00 
+   2.18    0.32    2.48 

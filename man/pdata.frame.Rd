@@ -145,7 +145,7 @@ names; if a character (with length of the resulting data frame),
 the row names will be the character's elements.
 
 \code{as.list} behaves by default identical to
-\code{\link[base:list]{base::as.list.data.frame()}} which means it drops the
+\code{\link[base:as.list.data.frame]{base::as.list.data.frame()}} which means it drops the
 attributes specific to a pdata.frame; if a list of pseries is
 wanted, the attribute \code{keep.attributes} can to be set to
 \code{TRUE}. This also makes \code{lapply} work as expected on a pdata.frame

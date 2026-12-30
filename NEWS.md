@@ -5,17 +5,26 @@ subtitle: plm - Linear Models for Panel Data - A set of estimators and tests for
           (development repository <https://github.com/ycroissant/plm/>)
 ---
 
-### 2.6-9999 Development version
+### 2.6-7.9999 Development version
 
 # Changes relative to current CRAN version 2.6-7
 
+* `make.dummies()` for (p)data.frames: keep the row order of the input (the index of a `pdata.frame` could be assigned to the
+  wrong rows) and return numeric instead of character dummy columns.
+* `phtest()` and `pFtest()`, formula methods: evaluate both models where the function was called. When called from
+  within a function, they stopped with "object not found" or silently took an object of the same name from the
+  global environment for the second model.
 * Fix the random-effects gradient in `pldv()` for upper-censored responses (a regression introduced 05 August 2021/plm 2.4-3),
   thanks to @Tanguy-Richard for reporting and Mark Colley (@M-Colley) for fixing
   ([#60](https://github.com/ycroissant/plm/issues/60)).
+* `vcovG`/`vcovHC`: faster for the case `method = "arellano"`, thanks to Gaurav Sood (@soodoku) (addressing [#81](https://github.com/ycroissant/plm/pull/81))
+* `pvar()`: single `NA` values are now removed before checking for variation. Before, one `NA` in a group was reported as
+  "all NA" and could make a varying variable appear to have no variation.
+* `purtest()`: fix an `NA` statistic for `test = "levinlin"` when `lags` is a vector with one value per individual.
 * First Vignette: fixed rendering of labelled equations, thanks to @travis-leith for reporting and Mark Colley (@M-Colley) for fixing
   ([#69](https://github.com/ycroissant/plm/issues/69)).
-* `make.dummies()` for (p)data.frames: keep the row order of the input (the index of a `pdata.frame` could be assigned to the
-  wrong rows) and return numeric instead of character dummy columns.
+* Documentation of dataset `Hedonic` now has better information about variables' scaling (addressing [#91](https://github.com/ycroissant/plm/issues/91),
+  thanks to Devon Merancio of Open Question Register for notifying.
 
 
 # 2.6-7

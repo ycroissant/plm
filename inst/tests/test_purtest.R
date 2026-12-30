@@ -97,7 +97,7 @@ summary(b_ztbar_unbal2 <- purtest(pG_unbal2$value, test = "ips", exo = "intercep
 summary(b_lag2_ztbar   <- purtest(pG$value,        test = "ips", exo = "intercept", lags = 2, dfcor = TRUE, ips.stat = "Ztbar"))
 
 
-## these two correctly errors with an informative message:
+## these two correctly error with an informative message:
 # summary(b_lag2_tbar <- purtest(pG$value, test = "ips", exo = "intercept", lags = 2, dfcor = TRUE, ips.stat = "tbar"))
 
 # TODO: in case of automatic lag selection, the selected lags need to be outputted
@@ -134,6 +134,12 @@ summary(llc_int)
 
 llc_trend <- purtest(pG$value, test = "levinlin", exo = "trend", lags = 0, dfcor = FALSE)
 summary(llc_trend)
+
+
+# a vector of lags (one per individual) gave an NA statistic for levinlin (#89 on Github)
+llc_lag2 <- purtest(pG$value, test = "levinlin", exo = "intercept", lags = 2)
+llc_lag2v <- purtest(pG$value, test = "levinlin", exo = "intercept", lags = rep(2, 10))
+stopifnot(isTRUE(all.equal(llc_lag2v$statistic$statistic, llc_lag2$statistic$statistic)))
 
 
 ## Simes Test for panels by Hanck

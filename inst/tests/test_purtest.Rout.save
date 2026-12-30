@@ -1,7 +1,7 @@
 
-R version 4.1.2 (2021-11-01) -- "Bird Hippie"
-Copyright (C) 2021 The R Foundation for Statistical Computing
-Platform: x86_64-w64-mingw32/x64 (64-bit)
+R version 4.6.2 (2026-10-29 ucrt) -- "Diversified Portfolio"
+Copyright (C) 2026 The R Foundation for Statistical Computing
+Platform: x86_64-w64-mingw32/x64
 
 R is free software and comes with ABSOLUTELY NO WARRANTY.
 You are welcome to redistribute it under certain conditions.
@@ -529,7 +529,7 @@ p-value: 0.977
 10    2  17 -0.83869431 -2.11875217 0.2373267 -1.5172 0.8942
 > 
 > 
-> ## these two correctly errors with an informative message:
+> ## these two correctly error with an informative message:
 > # summary(b_lag2_tbar <- purtest(pG$value, test = "ips", exo = "intercept", lags = 2, dfcor = TRUE, ips.stat = "tbar"))
 > 
 > # TODO: in case of automatic lag selection, the selected lags need to be outputted
@@ -680,6 +680,16 @@ p-value: 0.004
 8     0  19 -0.4713268 -2.3192335 0.422845594  14287.3717  11267.6335
 9     0  19 -0.4875576 -2.3614046 0.400000183   3009.0288    767.5460
 10    0  19 -0.7854102 -3.4617227 0.043582736     69.7076     21.5264
+> 
+> 
+> # a vector of lags (one per individual) gave an NA statistic for levinlin (#89 on Github)
+> llc_lag2 <- purtest(pG$value, test = "levinlin", exo = "intercept", lags = 2)
+Warning message:
+In selectT(l, theTs) : the time series is short
+> llc_lag2v <- purtest(pG$value, test = "levinlin", exo = "intercept", lags = rep(2, 10))
+Warning message:
+In selectT(l, theTs) : the time series is short
+> stopifnot(isTRUE(all.equal(llc_lag2v$statistic$statistic, llc_lag2$statistic$statistic)))
 > 
 > 
 > ## Simes Test for panels by Hanck
@@ -847,4 +857,4 @@ Evaluation:
 > 
 > proc.time()
    user  system elapsed 
-   7.23    0.95    8.34 
+   2.04    0.20    2.21 
