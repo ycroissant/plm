@@ -270,7 +270,8 @@ purtest.names.test <- c(levinlin  = "Levin-Lin-Chu Unit-Root Test",
 
 ## General functions to transform series:
 
-YClags <- function(object,  k = 3){
+YClags <- function(object,  k = 3){ 
+  # TODO: YClags(), YCdiff() and tsadf() then work on plain vectors by position (GH #92)
   n <- length(object)
   if(k > n) stop("lag value larger than length of series to lag")
   if(k > 0) {
@@ -281,6 +282,7 @@ YClags <- function(object,  k = 3){
 }
 
 YCdiff <- function(object) {
+  # TODO: YClags(), YCdiff() and tsadf() then work on plain vectors by position (GH #92)
   # NB/TODO: no sanity check here: for input of length(object) == 1, a result of 
   # length 3 is returned: c(NA, NA, 0)
   c(NA, object[seq_along(object)[-1L]] - object[seq_len(length(object)-1)])
@@ -307,12 +309,12 @@ lagsel <- function(object, exo = c("intercept", "none", "trend"),
   # select the optimal number of lags using Hall method, AIC, or SIC
   method <- match.arg(method)
   y <- object
-  Dy <- YCdiff(object)
+  Dy <- YCdiff(object)  # TODO: performs row-wise dif-ing only
   Ly <- c(NA, object[seq_len(length(object)-1)])
   if (exo == "none")      m <- NULL
   if (exo == "intercept") m <- rep(1, length(object))
   if (exo == "trend")     m <- cbind(1, seq_along(object))
-  LDy <- YClags(Dy, k = pmax)
+  LDy <- YClags(Dy, k = pmax)  # TODO: performs row-wise lagging only
   
   decreasei <- TRUE
   i <- 0L
@@ -472,16 +474,18 @@ critval.ips.tbar.value <- function(ind = 10L, time = 19L, critvals, exo = c("int
 
 tsadf <- function(object, exo = c("intercept", "none", "trend"),
                   lags = NULL, dfcor = FALSE, comp.aux.reg = FALSE, ...){
+  # TODO: YClags(), YCdiff() and tsadf() then work on plain vectors by position (GH #92)
+  
   # compute some ADF regressions for each time series
   y <- object
   L <- length(y)
-  Dy <- YCdiff(object)
+  Dy <- YCdiff(object) # TODO: performs row-wise dif-ing only
   Ly <- c(NA, object[seq_len(length(object)-1)])
   if(exo == "none")      m <- NULL
   if(exo == "intercept") m <- rep(1, length(object))
   if(exo == "trend")     m <- cbind(1, seq_along(object))
   narow <- seq_len(lags+1)
-  LDy <- YClags(Dy, k = lags)
+  LDy <- YClags(Dy, k = lags) # TODO: performs row-wise dif-ing only
   X <- cbind(Ly, LDy, m)[-narow, , drop = FALSE]
   if(dim(X)[[1]] == 0L) stop("after lagging, no non-NA case left in a series")
   y <- Dy[- narow]
