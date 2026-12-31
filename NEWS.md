@@ -9,6 +9,8 @@ subtitle: plm - Linear Models for Panel Data - A set of estimators and tests for
 
 # Changes relative to current CRAN version 2.6-7
 
+* `make.dummies()` for (p)data.frames: keep the row order of the input (the index of a `pdata.frame` could be assigned to the
+  wrong rows) and return numeric instead of character dummy columns.
 * `phtest()` and `pFtest()`, formula methods: evaluate both models where the function was called. When called from
   within a function, they stopped with "object not found" or silently took an object of the same name from the
   global environment for the second model.
