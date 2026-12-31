@@ -722,23 +722,23 @@ extract.data <- function(data, form, as.matrix = TRUE){
   data
 }
 
-G <- function(t){
-  G <- matrix(0, t, t)
-  for (i in seq_len(t-1)){
-    G[i,   i]   <-  2
-    G[i,   i+1] <- -1
-    G[i+1, i]   <- -1
+G <- function(t) {
+  matG <- matrix(0, t, t)
+  diag(matG) <- 2
+  if (t > 1L) {
+    off <- seq_len(t - 1L)
+    matG[cbind(off, off + 1L)] <- -1
+    matG[cbind(off + 1L, off)] <- -1
   }
-  G[t, t] <- 2
-  G
+  matG
 }
 
-FD <- function(t){
-  FD <- Id(t)[-1L, ]
-  for (i in seq_len(t-1)){
-    FD[i, i] <- -1
-  }
-  FD
+FD <- function(t) {
+  matFD <- matrix(0, t - 1L, t)
+  rows <- seq_len(t - 1L)
+  matFD[cbind(rows, rows)] <- -1
+  matFD[cbind(rows, rows + 1L)] <- 1
+  matFD
 }
 
 Id <- function(t){
