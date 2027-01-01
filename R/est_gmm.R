@@ -808,7 +808,7 @@ summary.pgmm <- function(object, robust = TRUE, time.dummies = FALSE, ...) {
   vv <- if(robust) vcovHC(object) else vcov(object)
   K <- if(model == "onestep") length(object$coefficients)
        else                   length(object$coefficients[[2L]])
-  object$sargan <- sargan(object, "twosteps")
+  object$sargan <- sargan(object, "twosteps") # TODO: why always twosteps?
   object$m1 <- mtest(object, order = 1L, vcov = if(!robust) NULL else vv)
   # mtest with order = 2 is only feasible if more than 2 observations are present
   if(NROW(object$model[[1L]]) > 2L) object$m2 <- mtest(object, order = 2L, vcov = if(!robust) NULL else vv)
@@ -1065,6 +1065,11 @@ sargan.pgmm <- function(object, weights = c("twosteps", "onestep"), ...) {
   p <- ncol(object$W[[1L]])
   A <- if(weights == "onestep") object$A1 else object$A2
   stat <- as.numeric(tcrossprod(z, crossprod(z, A)))
+  
+  # special case the onestep case
+  # see Doornik/Arellano/Bond (2012), p. 32 > S1 / Arellano/Bond (1991), p. 282 > s1
+  if(weights == "onestep") stat <- stat / (object$sigma2 * length(object$W))
+  
   parameter <- p - Ktot
   names(parameter) <- "df"
   names(stat) <- "chisq"
