@@ -11,6 +11,10 @@ ab.a1 <- pgmm(log(emp) ~ lag(log(emp), 1:2) + lag(log(wage), 0:1)
 (s.ab.a1  <- summary(ab.a1, robust = FALSE)) # xtabond manual, example 1 (non-robust standard errors), replicates with plm > 2.6-7 
 (s.ab.a1r <- summary(ab.a1, robust = TRUE)) # as tabulated by Arellano/Bond
 
+## gretl: 
+# open abdata.gdt
+# dpanel 2 ; n const w w(-1) k k(-1) k(-2) ys ys(-1) ys(-2) --time-dummies --asy --dpdstyle # -asy > asymptotic > non-robust
+
 # Windmeijer (2005), table 2, onestep with corrected std. err
 # (Windmeijer's table header does not indicate that for one-step model these are
 # corrected std errors, but this can be verified when looking at the produced results)

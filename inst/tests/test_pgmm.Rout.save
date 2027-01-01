@@ -96,6 +96,10 @@ Autocorrelation test (2): normal = -0.5160282 (p-value = 0.60583)
 Wald test for coefficients: chisq(10) = 408.2859 (p-value = < 2.22e-16)
 Wald test for time dummies: chisq(6) = 11.57904 (p-value = 0.072046)
 > 
+> ## gretl: 
+> # open abdata.gdt
+> # dpanel 2 ; n const w w(-1) k k(-1) k(-2) ys ys(-1) ys(-2) --time-dummies --asy --dpdstyle # -asy > asymptotic > non-robust
+> 
 > # Windmeijer (2005), table 2, onestep with corrected std. err
 > # (Windmeijer's table header does not indicate that for one-step model these are
 > # corrected std errors, but this can be verified when looking at the produced results)
@@ -1068,4 +1072,4 @@ lag(log(real_c))      log(real_p)  log(real_pimin)    log(real_ndi)
 > 
 > proc.time()
    user  system elapsed 
-  33.15    1.95   35.18 
+  23.17    1.54   24.67 
