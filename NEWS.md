@@ -9,6 +9,8 @@ subtitle: plm - Linear Models for Panel Data - A set of estimators and tests for
 
 # Changes relative to current CRAN version 2.6-7
 
+* `pgmm`, `sargan`, `mtest`: for the onestep case with conventional (non-robust) covariance matrix, results now match `xtabond` 
+   (addressing [#90](https://github.com/ycroissant/plm/pull/90)). Thanks to @professor-stat for the fix.
 * `phtest()` and `pFtest()`, formula methods: evaluate both models where the function was called. When called from
   within a function, they stopped with "object not found" or silently took an object of the same name from the
   global environment for the second model.

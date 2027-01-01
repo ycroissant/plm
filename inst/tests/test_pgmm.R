@@ -8,12 +8,12 @@ ab.a1 <- pgmm(log(emp) ~ lag(log(emp), 1:2) + lag(log(wage), 0:1)
               + lag(log(capital), 0:2) + lag(log(output), 0:2) | lag(log(emp), 2:99),
               data = EmplUK, effect = "twoways", model = "onestep")
 
-(s.ab.a1  <- summary(ab.a1, robust = FALSE)) # xtabond manual, example 1, has slightly different values for non-robust standard errors
+(s.ab.a1  <- summary(ab.a1, robust = FALSE)) # xtabond manual, example 1 (non-robust standard errors), replicates with plm > 2.6-7 
 (s.ab.a1r <- summary(ab.a1, robust = TRUE)) # as tabulated by Arellano/Bond
 
 # Windmeijer (2005), table 2, onestep with corrected std. err
 # (Windmeijer's table header does not indicate that for one-step model these are
-# corrected std errors, but this can be varified when looking at the produced results)
+# corrected std errors, but this can be verified when looking at the produced results)
 ab.b.onestep <- pgmm(log(emp) ~ lag(log(emp), 1:2) + lag(log(wage), 0:1)
                 + log(capital) + lag(log(output), 0:1) | lag(log(emp), 2:99),
                 data = EmplUK, effect = "twoways", model = "onestep")
@@ -34,7 +34,7 @@ ab.b <- pgmm(log(emp) ~ lag(log(emp), 1:2) + lag(log(wage), 0:1)
            + log(capital) + lag(log(output), 0:1) | lag(log(emp), 2:99),
             data = EmplUK, effect = "twoways", model = "twosteps")
 (s.ab.b  <- summary(ab.b, robust = FALSE)) # as tabulated by Arellano/Bond
-(s.ab.br <- summary(ab.b, robust = TRUE))  # Windmeijer (2005), table 2, twostep, std. errc
+(s.ab.br <- summary(ab.b, robust = TRUE))  # Windmeijer (2005), table 2, twostep, std. err
 
 
 ab.b.collapse <- pgmm(log(emp) ~ lag(log(emp), 1:2) + lag(log(wage), 0:1)
