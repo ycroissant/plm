@@ -92,6 +92,7 @@
 #' \item{A1}{the weighting matrix for the one--step estimator,}
 #' \item{A2}{the weighting matrix for the two--steps estimator,}
 # TODO: add B1 description here
+#       add further items (sigma2, H)
 #' \item{call}{the call.}
 #' 
 #' It has `print`, `summary` and `print.summary` methods.
@@ -571,9 +572,8 @@ pgmm <- function(formula, data, subset, na.action,
   if (model == "twosteps") {
     coef1s <- coefficients
     t.CP.WX.A2 <- t(crossprod(WX, A2))
-    Y2 <- crossprod(t.CP.WX.A2, Wy)
     vcov <- solve(crossprod(WX, t.CP.WX.A2)) # "B2"
-    coef2s <- as.numeric(crossprod(vcov, Y2))
+    coef2s <- as.numeric(crossprod(vcov, crossprod(t.CP.WX.A2, Wy)))
     names(coef2s) <- names.coef
     coefficients <- list("step1" = coef1s, "step2" = coef2s)
     
@@ -583,8 +583,13 @@ pgmm <- function(formula, data, subset, na.action,
                            z <- as.vector(x[ , 1L] - crossprod(t(x[ , -1L, drop = FALSE]), coef2s))
                            names(z) <- nz
                            z})
-  } else {
-    vcov <- B1
+    sigma2 <- NULL # set to NULL to be able to include in returned model object for all cases
+  } else { # onestep case
+    e <- unlist(residuals)
+    K <- length(coefficients)
+    n <- sum(e != 0)
+    sigma2 <- as.numeric(crossprod(e) / (2 * (n - K))) # error variance in levels
+    vcov <- sigma2 * B1 * length(W)
   }
   
   rownames(vcov) <- colnames(vcov) <- names.coef
@@ -609,6 +614,8 @@ pgmm <- function(formula, data, subset, na.action,
                  A1            = A1,
                  A2            = A2,
                  B1            = B1,
+                 sigma2        = sigma2,
+                 H             = H,
                  call          = cl,
                  args          = args)
   
@@ -723,8 +730,7 @@ extract.data <- function(data, form, as.matrix = TRUE){
 }
 
 G <- function(t) {
-  matG <- matrix(0, t, t)
-  diag(matG) <- 2
+  matG <- diag(2, nrow = t, names = FALSE)
   if (t > 1L) {
     off <- seq_len(t - 1L)
     matG[cbind(off, off + 1L)] <- -1
@@ -919,10 +925,22 @@ mtest.pgmm <- function(object, order = 1L, vcov = NULL, ...) {
   X <- lapply(object$model, function(x) x[ , -1L, drop = FALSE])
   W <- object$W
   A <- if(model == "onestep") object$A1 else object$A2
-  B <- object$vcov # object$vcov is "B1" for one-step and "B2" for two-steps model
+  B <- if(model == "onestep") object$B1 else object$vcov # B1 for onestep, B2 (=vcov) for twosteps
   EX  <- Reduce("+", mapply(crossprod, residl, X, SIMPLIFY = FALSE))
   XZ  <- Reduce("+", mapply(crossprod, W,      X, SIMPLIFY = FALSE))
-  V <- mapply(tcrossprod, resid, SIMPLIFY = FALSE)
+  
+ 
+  if (model == "onestep" && is.null(vcov)) {
+    # special case V for onestep conventional vcov/non-robust case
+    # K = number of coefficients, time dummies included
+    sigma2.H <- object$sigma2 * object$H
+    V <- lapply(resid, function(x) {
+      select <- x != 0
+      sigma2.H * outer(select, select)
+    })
+  } else { V <- mapply(tcrossprod, resid, SIMPLIFY = FALSE) }
+  
+  
   EVE <- Reduce("+", mapply(function(v, e)    t(e) %*% v %*% e,    V, residl, SIMPLIFY = FALSE))
   ZVE <- Reduce("+", mapply(function(w, v, e) t(w) %*% v %*% e, W, V, residl, SIMPLIFY = FALSE))
 

@@ -25,7 +25,7 @@ Type 'q()' to quit R.
 +               + lag(log(capital), 0:2) + lag(log(output), 0:2) | lag(log(emp), 2:99),
 +               data = EmplUK, effect = "twoways", model = "onestep")
 > 
-> (s.ab.a1  <- summary(ab.a1, robust = FALSE)) # xtabond manual, example 1, has slightly different values for non-robust standard errors
+> (s.ab.a1  <- summary(ab.a1, robust = FALSE)) # xtabond manual, example 1 (non-robust standard errors), replicates with plm > 2.6-7 
 Twoways effects One-step model Difference GMM 
 
 Call:
@@ -42,24 +42,24 @@ Residuals:
 
 Coefficients:
                          Estimate Std. Error z-value  Pr(>|z|)    
-lag(log(emp), 1:2)1      0.686226   0.143272  4.7897 1.671e-06 ***
-lag(log(emp), 1:2)2     -0.085358   0.042839 -1.9925 0.0463110 *  
-lag(log(wage), 0:1)0    -0.607821   0.063404 -9.5864 < 2.2e-16 ***
-lag(log(wage), 0:1)1     0.392623   0.105309  3.7283 0.0001928 ***
-lag(log(capital), 0:2)0  0.356846   0.035700  9.9957 < 2.2e-16 ***
-lag(log(capital), 0:2)1 -0.058001   0.056209 -1.0319 0.3021238    
-lag(log(capital), 0:2)2 -0.019948   0.040131 -0.4971 0.6191424    
-lag(log(output), 0:2)0   0.608506   0.129703  4.6915 2.712e-06 ***
-lag(log(output), 0:2)1  -0.711164   0.177827 -3.9992 6.356e-05 ***
-lag(log(output), 0:2)2   0.105798   0.137720  0.7682 0.4423635    
+lag(log(emp), 1:2)1      0.686226   0.148616  4.6174 3.885e-06 ***
+lag(log(emp), 1:2)2     -0.085358   0.044437 -1.9209 0.0547443 .  
+lag(log(wage), 0:1)0    -0.607821   0.065769 -9.2417 < 2.2e-16 ***
+lag(log(wage), 0:1)1     0.392623   0.109237  3.5942 0.0003254 ***
+lag(log(capital), 0:2)0  0.356846   0.037031  9.6363 < 2.2e-16 ***
+lag(log(capital), 0:2)1 -0.058001   0.058305 -0.9948 0.3198407    
+lag(log(capital), 0:2)2 -0.019948   0.041627 -0.4792 0.6318015    
+lag(log(output), 0:2)0   0.608506   0.134541  4.5228 6.102e-06 ***
+lag(log(output), 0:2)1  -0.711164   0.184460 -3.8554 0.0001155 ***
+lag(log(output), 0:2)2   0.105798   0.142857  0.7406 0.4589451    
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 Sargan test: chisq(25) = 48.74983 (p-value = 0.0030295)
-Autocorrelation test (1): normal = -4.190586 (p-value = 2.7824e-05)
-Autocorrelation test (2): normal = -0.6424125 (p-value = 0.52061)
-Wald test for coefficients: chisq(10) = 547.9814 (p-value = < 2.22e-16)
-Wald test for time dummies: chisq(6) = 10.26874 (p-value = 0.11378)
+Autocorrelation test (1): normal = -3.939413 (p-value = 8.1681e-05)
+Autocorrelation test (2): normal = -0.5423828 (p-value = 0.58755)
+Wald test for coefficients: chisq(10) = 509.2815 (p-value = < 2.22e-16)
+Wald test for time dummies: chisq(6) = 9.543534 (p-value = 0.14524)
 > (s.ab.a1r <- summary(ab.a1, robust = TRUE)) # as tabulated by Arellano/Bond
 Twoways effects One-step model Difference GMM 
 
@@ -98,7 +98,7 @@ Wald test for time dummies: chisq(6) = 11.57904 (p-value = 0.072046)
 > 
 > # Windmeijer (2005), table 2, onestep with corrected std. err
 > # (Windmeijer's table header does not indicate that for one-step model these are
-> # corrected std errors, but this can be varified when looking at the produced results)
+> # corrected std errors, but this can be verified when looking at the produced results)
 > ab.b.onestep <- pgmm(log(emp) ~ lag(log(emp), 1:2) + lag(log(wage), 0:1)
 +                 + log(capital) + lag(log(output), 0:1) | lag(log(emp), 2:99),
 +                 data = EmplUK, effect = "twoways", model = "onestep")
@@ -249,7 +249,7 @@ Autocorrelation test (1): normal = -2.427829 (p-value = 0.01519)
 Autocorrelation test (2): normal = -0.3325401 (p-value = 0.73948)
 Wald test for coefficients: chisq(7) = 371.9877 (p-value = < 2.22e-16)
 Wald test for time dummies: chisq(6) = 26.9045 (p-value = 0.0001509)
-> (s.ab.br <- summary(ab.b, robust = TRUE))  # Windmeijer (2005), table 2, twostep, std. errc
+> (s.ab.br <- summary(ab.b, robust = TRUE))  # Windmeijer (2005), table 2, twostep, std. err
 Twoways effects Two-steps model Difference GMM 
 
 Call:
@@ -1068,4 +1068,4 @@ lag(log(real_c))      log(real_p)  log(real_pimin)    log(real_ndi)
 > 
 > proc.time()
    user  system elapsed 
-  22.81    1.21   24.15 
+  33.15    1.95   35.18 
