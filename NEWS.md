@@ -14,6 +14,7 @@ subtitle: plm - Linear Models for Panel Data - A set of estimators and tests for
 * `phtest()` and `pFtest()`, formula methods: evaluate both models where the function was called. When called from
   within a function, they stopped with "object not found" or silently took an object of the same name from the
   global environment for the second model.
+* `make.dummies()`: fix the column of the reference level for `base` other than the first level.
 * Fix the random-effects gradient in `pldv()` for upper-censored responses (a regression introduced 05 August 2021/plm 2.4-3),
   thanks to @Tanguy-Richard for reporting and Mark Colley (@M-Colley) for fixing
   ([#60](https://github.com/ycroissant/plm/issues/60)).
